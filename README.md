@@ -1,4 +1,4 @@
-# 执律蓉 · 1.13.1
+# 执律蓉 · 1.14.0
 
 [打开日程](https://newhim3.github.io/xu-schedule-web/) · 手机、平板、电脑使用同一网址，浏览器按可用宽度切换布局。
 
@@ -10,17 +10,26 @@
 
 短时任务优先显示标题。并行任务会撑宽当天列，长标题省略后可点开查看。点击“今”返回今天。
 
+## 安装
+
+[安卓手机](https://github.com/newhim3/xu-schedule-web/releases/download/v1.14.0/xu-phone-1.14.0.apk) · [安卓平板](https://github.com/newhim3/xu-schedule-web/releases/download/v1.14.0/xu-tablet-1.14.0.apk) · [电脑与 iPad 网页版](https://newhim3.github.io/xu-schedule-web/)
+
+日历、专注、任务清单、感悟、设置和编辑器共用深色主题。星幕只用于任务进度。专注表盘按计时秒数走动，支持系统减少动态效果。原 studio 预览链接会自动进入主应用。
+
+升级前请导出备份，按原安装的版本覆盖安装。平板独立包与手机版包名不同，平板上原来安装手机版的用户可继续使用手机包自动适配大屏。
+
 ## 更新和数据
 
 三端共用 main 分支。发布后联网刷新即可获取更新。可将网址加入主屏幕或收藏夹。
 
 ### 个人云同步
 
-1. 在原手机「设置 → 备份与恢复」导出完整备份。Android v1.12.4 可使用[新版安装包](https://github.com/newhim3/xu-schedule-web/releases/download/v1.13.1/xu-preview-1.13.1.apk)覆盖安装，保留原应用。
+1. 在原手机「设置 → 备份与恢复」导出完整备份。Android v1.12.4 可使用[新版安装包](https://github.com/newhim3/xu-schedule-web/releases/download/v1.14.0/xu-phone-1.14.0.apk)覆盖安装，保留原应用。
 2. 由 newhim3 在 [GitHub 生成细粒度令牌](https://github.com/settings/personal-access-tokens/new)，仅选私有仓库 xu-schedule-data，Contents 设为 Read and write。令牌只填入应用。每台设备可以使用独立令牌。
 3. 先在有原始数据的手机上进入「设置 → 备份与恢复 → 私人云同步」，填令牌和自定的至少 12 位同步口令。完成后再连接其他设备，口令必须相同。口令无法找回，务必保存。令牌和派生密钥保存在当前设备的本地存储中，仅在自己的设备上登录，停用时退出登录。
 4. 本地修改后、联网和返回前台时同步。前台空闲时每 45 秒检查一次。专注中暂停同步。若同一记录发生冲突，点「立即同步」选择版本。同步范围包括任务、日历、感悟、已结束专注和课程，外观设置各设备独立。
 
 个人数据由设备使用 AES-GCM 加密。公开仓库只放应用和示例截图。原有自建服务器入口仍在「同步账号」中。
 
-<img src="preview.png" width="320" alt="手机任务清单预览">
+<img src="preview.png" width="100%" alt="日历、专注、任务清单和感悟">
+

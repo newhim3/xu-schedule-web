@@ -516,27 +516,5 @@
     if(event.target.dataset.setting==='chainLayout') { placing=''; render(); }
   });
   paths.history='M3 11a9 9 0 1 1 2.5 7M3 5v6h6M12 7v5l3 2';
-  const paintWorkspace=render;
-  render=function(...args){
-    paintWorkspace.apply(this,args);
-    const page=document.querySelector('#app > .task-list-screen');
-    if(!page||page.querySelector('.day-summary')||ui.batch)return;
-    const tasks=todoPool().filter(t=>!t.parentId);
-    const done=tasks.filter(t=>t.done).length;
-    const date=new Intl.DateTimeFormat(data.settings.language==='en'?'en-US':'zh-CN',{month:'long',day:'numeric',weekday:'long'}).format(new Date());
-    page.querySelector('.todo-filters')?.insertAdjacentHTML('beforebegin',`
-      <section class="day-summary">
-        <svg aria-hidden="true" viewBox="0 0 360 120" preserveAspectRatio="xMaxYMid slice">
-          <circle cx="286" cy="41" r="23" fill="#ffe9bc"/>
-          <path fill="#75969d" d="M78 120L202 51L227 63L259 43L292 64L342 30L380 54V120Z"/>
-          <path fill="#396572" d="M99 120L219 71L249 79L301 53L337 71L370 51V120Z"/>
-          <path fill="#214854" d="M78 120Q177 70 267 94L360 57V120Z"/>
-          <path fill="#153541" d="M90 120Q230 84 287 100L360 81V120Z"/>
-        </svg>
-        <time>${date}</time>
-        <strong>${tr('待完成','Open')} <b>${tasks.length-done}</b></strong>
-        <span>${tr('已完成','Done')} ${done} / ${tasks.length}</span>
-      </section>`);
-  };
   render();
 })();

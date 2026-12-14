@@ -1,0 +1,201 @@
+:root {--bg:#0d0e15;--panel:#181923;--line:#292935;--text:#f4f3fd;--muted:#abaabb;--blue:#b8abff;--gold:#ffb38e;--card:#191922}
+#app>.task-list-screen{--pad:clamp(21px,5.5vw,46px);padding:0 var(--pad) 120px;position:relative;max-width:900px}
+.task-list-screen .header{position:absolute;top:16px;left:var(--pad);right:var(--pad);z-index:2;margin:0;padding:0}
+.task-list-screen .header h1{font-size:19px;letter-spacing:.04em}
+.task-list-screen:has(.day-summary) .header .icon-button{color:white}
+.task-list-screen:not(:has(.day-summary)) .header{position:static}
+.day-summary{position:relative;isolation:isolate;overflow:hidden;color:var(--ink);display:flex;flex-direction:column;align-items:start;justify-content:center;height:clamp(260px,34svh,340px);background:none;margin:0 calc(-1 * var(--pad)) 0;padding:0 var(--pad);border-radius:0;gap:0}
+.day-summary canvas,.day-summary:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.day-summary:after{content:'';z-index:-1;background:linear-gradient(0deg,var(--bg),transparent 25%),linear-gradient(90deg,#0e0e18a1,transparent 65%)}
+.day-summary time,.day-summary span{color:#d3d0e7;font-size:13px;letter-spacing:.055em}
+.day-summary div{display:flex;align-items:baseline;gap:9px;font-size:14px;line-height:1.2;margin:3px 0}
+.day-summary b{font:300 62px/1.12 'Helvetica Neue',Arial,sans-serif;letter-spacing:-.055em;margin:0}
+#app .todo-filters{gap:26px;border-bottom:1px solid #ffffff18;margin:0 0 24px}
+#app .todo-filters button,#app .todo-filters button.active{flex:none;border-radius:0;min-height:46px;background:none;padding:0;color:#9695a9;font-size:15px;position:relative}
+#app .todo-filters button.active{color:#fff}
+.todo-filters .active:after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:#c5b5ff}
+#app .task-list-screen .group{margin:0 0 18px}
+#app .task-list-screen .group-heading{color:#b0aebe;padding:0;font-size:13px;letter-spacing:.035em;min-height:30px}
+#app .group-heading[data-label=Overdue]{color:#ffa68f}
+#app .task-list-screen .goal-card{padding:14px 0;margin:0;background:none;box-shadow:none;border:0;border-radius:0;border-bottom:1px solid #ffffff0f}
+#app .task-list-screen .goal-card .check{align-self:start;margin-top:1px}
+#app .task-list-screen .goal-card .check span{width:20px;height:20px;border:1.5px solid var(--task-color,#999);border-radius:50%}
+#app .goal-card .task-title{font-weight:500;color:#f5f4fc}
+#app .goal-card .task-meta,#app .goal-card .task-deadline{color:#a7a5b8;font-size:12px}
+#app .goal-details{margin-top:5px;gap:10px}
+#app>.dock{width:min(100%,680px);bottom:0;gap:4px;padding:10px 12px calc(10px + var(--safe));background:#11121af5;border-top:1px solid #ffffff12}
+#app>.dock:before{display:none}
+#app>.dock :is(.switcher,.round){background:none;border:0;box-shadow:none;backdrop-filter:none}
+#app>.dock .switcher{height:56px;padding:0}
+#app>.dock .switcher:before{background:none;box-shadow:none}
+#app>.dock .switcher button{display:flex;align-items:center;flex-direction:column;justify-content:center;gap:5px;font-size:11px;color:#9493a5}
+#app>.dock .switcher button svg{width:22px;height:22px;stroke-width:1.65}
+#app>.dock .switcher button.active{color:#c5b6ff!important}
+#app>.dock .round:last-child{background:#c8bbff;color:#211839;width:44px;height:44px}
+@media(prefers-reduced-motion:no-preference){
+ #app>.dock .switcher button.active svg{animation:rise .26s cubic-bezier(.2,.75,.2,1)}
+ @keyframes rise{from{translate:0 3px;opacity:.55}to{translate:0;opacity:1}}
+}
+.day-summary:after{background:linear-gradient(0deg,var(--bg),transparent 25%),linear-gradient(90deg,#0e0e18bb,transparent 61%)}
+#app>.dock .switcher svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:740px){
+ .day-summary b{font-size:78px}
+ .day-summary{border-radius:0 0 28px 28px}
+ #app>.dock{border-radius:20px 20px 0 0}
+}
+@media(prefers-reduced-motion:no-preference){
+ #app .task-list-screen .check.checked span{animation:mark .32s cubic-bezier(.16,.74,.22,1)}
+ @keyframes mark{from{box-shadow:0 0 0 0 #cabaff77}to{box-shadow:0 0 0 10px #cabaff00}}
+}
+
+/* Shared surfaces */
+:root{--ink:#f3f1fb;--sub:#b3afc5;--accent:#c5b5ff;--tint:#302944;--warm:#ffb397;--hair:#ffffff13;--surface:#191923;--raised:#22222f;--gutter:clamp(18px,5.3vw,32px)}
+html,body,#app{background:#0d0e15;color:var(--ink)}
+#app>.screen:not(.calendar-glass):not(.task-list-screen):not(.chain-screen){
+ padding:16px var(--gutter) calc(112px + var(--safe));max-width:760px;margin:auto;
+ background:radial-gradient(ellipse 90% 375px at 75% -80px,#2a2343,transparent),var(--bg)
+}
+#app .screen .header:not(.calendar-head){min-height:44px;align-items:center;margin:0 0 16px}
+#app .screen .header h1,#app .chain-header h1{font-size:21px;line-height:1.4;letter-spacing:.015em;font-weight:650;color:var(--ink)}
+#app .header .icon-button,#app .chain-circle{color:#d6d0eb;width:40px;height:40px}
+#app .header h1 small,#app .note,#overlay .note{color:var(--sub);font-size:13px;line-height:1.65}
+#app>.dock{z-index:12}
+#app .screen :is(.focus-mode,.editor-tabs),#overlay .editor-tabs{background:#ffffff08;padding:4px;border:1px solid var(--hair);border-radius:14px;gap:4px}
+#app .screen .focus-mode button,#overlay .editor-tabs button{background:none;color:var(--sub);font-size:14px;min-height:38px;border-radius:10px}
+#app .screen .focus-mode button.active,#overlay .editor-tabs button.active{background:var(--tint);color:#e2dbff;font-weight:600}
+#app .screen :is(.focus-history,.focus-picker,.insight-list-heading){margin-top:24px}
+#app :is(.focus-history,.focus-picker,.focus-slot-options) h3,#app .insight-list-heading{color:var(--ink);font-size:15px;font-weight:550}
+#app :is(.focus-history,.focus-picker,.focus-slot-options) button{border-color:var(--hair);background:var(--surface);color:var(--ink)}
+/* Focus */
+#app .screen .focus-timer{padding:6px 0 12px;text-align:center;border:0;background:none;box-shadow:none;backdrop-filter:none;color:var(--ink);margin:auto}
+#app .focus-timer .focus-state{color:var(--accent);font-size:13px;letter-spacing:.08em;margin:0 0 6px}
+#app .focus-timer h2{font-size:18px;line-height:1.45;font-weight:550;margin:0;overflow-wrap:anywhere}
+.dial-face{position:relative;display:grid;place-items:center;width:min(100%,clamp(216px,37svh,340px));aspect-ratio:1;margin:12px auto 18px;container-type:inline-size;background:radial-gradient(circle,#191825 25%,#292241 55%,#211c3600 71%)}
+#app .dial-art{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:none;stroke-linecap:round;stroke-width:1.25}
+#app .dial-face .focus-clock{font:300 16cqw/1.2 'Helvetica Neue',Arial,sans-serif;color:#f5f1ff;letter-spacing:-.035em;margin:0;font-variant-numeric:tabular-nums;padding:0}
+.second-hand{transform-origin:150px 150px;transform:rotate(var(--angle))}
+@media(prefers-reduced-motion:no-preference){
+ .is-running .second-hand{animation:seconds 60s linear var(--elapsed) infinite}
+ @keyframes seconds{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+}
+#app .focus-controls{margin:0;gap:10px;justify-content:center}
+#app .focus-controls button,#app .chain-focus-buttons button{min-height:46px;border-radius:24px;background:var(--raised);color:var(--ink);font-size:15px;box-shadow:none}
+#app .focus-controls .focus-primary,#app .chain-focus-buttons button:last-child{background:var(--accent);color:#211733;min-width:138px}
+#app .focus-controls button:disabled{background:#252432;color:#aaa5bd;opacity:1}
+#app .focus-error:empty{display:none}
+#app .focus-picker .note,#app .focus-history .note{padding:0;text-align:left}
+#app .focus-history{border-top:1px solid var(--hair);padding-top:18px}
+#app .focus-mode{margin-top:12px}
+/* Journal */
+#app .insight-list-heading{display:flex;align-items:center;justify-content:space-between;padding:0 0 14px;border-bottom:1px solid var(--hair)}
+#app .insight-list-heading button{font-size:13px;color:var(--accent);min-height:36px}
+#app .screen[data-space=insights] .empty{padding:0;margin:clamp(24px,7vh,68px) auto;position:static;transform:none;display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--sub)}
+#app .screen[data-space=insights] .empty>svg:not(.idea-art){display:none}
+#app .empty svg.idea-art{width:min(265px,90%);height:auto;stroke:none;fill:none;margin:0;background:radial-gradient(ellipse closest-side,#392951,transparent)}
+#app .screen[data-space=insights] .empty p{font-size:14px;color:var(--sub)}
+#app .screen[data-space=insights] .empty button{background:var(--accent);color:#241938;font-weight:600;border-radius:24px;min-height:46px;padding:0 24px}
+#app .insight-card{padding:18px 0;background:none;box-shadow:none;border:0;border-bottom:1px solid var(--line);border-radius:0}
+#app .insight-card.pinned{border-color:#635784}
+#app .insight-title{font-size:17px;color:var(--ink);line-height:1.55}
+#app .insight-notes{font-size:14px;line-height:1.7;color:var(--sub)}
+#app .insight-actions button,#app .insight-count{color:var(--accent);background:none}
+#app .insight-actions button[aria-pressed=true]{color:var(--warm)}
+@media(min-width:900px){
+ #app>.screen[data-space=focus]:has(>.focus-mode){display:grid;grid-template-columns:minmax(340px,1fr) minmax(300px,1fr);grid-template-rows:auto auto auto 1fr;column-gap:48px;align-content:start;max-width:1100px}
+ #app .screen[data-space=focus]>.header{grid-column:1/-1}
+ #app .screen[data-space=focus]>.focus-timer{grid-column:1;grid-row:2/9;margin:16px 0;width:100%}
+ #app .screen[data-space=focus]>:not(.header,.focus-timer){grid-column:2}
+}
+/* Calendar and schedule */
+#app>.screen.calendar-glass{
+ background-color:var(--bg);background-blend-mode:normal,luminosity;position:relative;isolation:isolate
+}
+#app>.calendar-glass:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(165deg,#221d36df,#0d0e15ed 55%,#0d0e15f5)}
+#app .calendar-head{padding:0 2px;min-height:57px}
+#app .month-title{font-size:20px;font-weight:600;color:var(--ink)}
+#app .month-title small,#app .weekdays,#app .day .lunar,#app .time-tick>span,#app .timetable-axis span{color:var(--sub);font-weight:400}
+#app .weekdays{font-size:12px}
+#app .calendar-glass .day .number,#app .month-date .number{font-size:15px;color:var(--ink)}
+#app .calendar-glass :is(.day.selected .number,.number.is-today,.mini-number.is-today){background:var(--accent);color:#231830;font-weight:650;box-shadow:none}
+#app .calendar-glass .day.selected .number.is-today{outline:1px solid #c6b5ff40;outline-offset:2px}
+#app .calendar-glass .time-tick i{background:var(--hair)}
+#app .calendar-glass :is(.daily-timeline,.timetable-scroll,.month-scroll,.statistics-board){scrollbar-color:#554d6b transparent}
+#app .day-records-link,#app .timetable-records button,#app .calendar-presets header button,#app .chain-queue header button,#app .chain-today{color:var(--accent);font-size:12px}
+#app .calendar-glass .range-instruction,#app .calendar-presets p{font-size:11px;color:var(--sub);line-height:1.45}
+#app .calendar-glass :is(.month-event,.time-block,.timetable-event){background:color-mix(in srgb,var(--event-color,#b6a6eb) 23%,#181822);color:var(--ink)}
+#app .calendar-glass .month-event{border-left:2px solid var(--event-color,var(--accent))}
+#app .calendar-glass .today-button{background:var(--tint);color:var(--accent);box-shadow:none}
+#app .screen :is(.stats-card,.tablet-agenda,.calendar-workspace-side,.chain-week,.chain-card,.chain-focus-timer){background:var(--surface);color:var(--ink);border:1px solid var(--hair);border-radius:16px;box-shadow:none;backdrop-filter:none}
+#app .stats-card :is(h3,h2),#app .stats-metrics b,#app .tablet-record strong{color:var(--ink)}
+#app .stats-card :is(small,.stats-empty,.stats-note),#app .tablet-agenda small{color:var(--sub)}
+#app .stats-card :is(.stats-records-button,.selected),#app .tablet-agenda header button{background:var(--tint);color:var(--accent)}
+#app .screen .calendar-presets{padding:6px 12px;background:#191923fa;border-radius:14px}
+#app .screen .calendar-presets h2{font-size:13px;font-weight:550}
+#app .calendar-presets .chain-pending:empty{display:none}
+#app .chain-screen{--schedule-planned:#c6b7f7;--schedule-complete:#99cdbf;--schedule-fixed:#b4bed2}
+#app .chain-screen .chain-circle{background:var(--surface);box-shadow:none}
+#app .chain-screen .chain-dates b.is-current{background:var(--accent);color:#241934}
+#app .chain-screen .chain-focus-buttons button:last-child{box-shadow:none}
+@media(max-width:739px){
+ #app .screen>.calendar-presets{bottom:calc(83px + var(--safe));width:calc(100% - 28px)}
+ #app .screen:has(>.calendar-presets)>.today-button{bottom:calc(184px + var(--safe))}
+ #app .screen:has(>.calendar-presets) :is(.daily-timeline,.timetable-scroll,.month-scroll,.statistics-board){max-height:calc(100dvh - 365px - var(--safe))}
+ #app .screen:has(>.calendar-presets) .month-scroll{max-height:calc(100dvh - 284px - var(--safe))}
+}
+/* Sheets and editors */
+#overlay .page,#overlay .page-header{background:var(--bg);color:var(--ink)}
+#overlay .page-header{min-height:54px;margin-bottom:8px}
+#overlay .page-header h2{font-size:18px;font-weight:600;letter-spacing:.02em}
+#overlay .page-header .text-button,#overlay .page .text-button,#overlay .choice-trigger,#overlay .menu .active{color:var(--accent)}
+#overlay .page button:disabled{opacity:.46}
+#overlay .page :is(.setting-card,.edit-card,.edit-card.gold,.clock-font-setting),#overlay .dialog,#overlay .menu{
+ background:var(--surface);background-image:none;border:1px solid var(--hair);color:var(--ink);border-radius:16px;box-shadow:none;backdrop-filter:none
+}
+#overlay .page :is(.setting-card,.edit-card){margin-block:12px}
+#overlay .page .row{font-size:15px;min-height:52px;border-color:var(--hair);color:var(--ink)}
+#overlay .page :is(.label,.row strong),#overlay :is(textarea,input:not(.toggle),select){color:var(--ink)}
+#overlay .page :is(.value,.field-caption,.section-caption,.note,.background-credit,.row small){color:var(--sub);font-size:12px;line-height:1.6}
+#overlay .page .section-caption{margin:24px 4px 8px;font-weight:600}
+#overlay textarea::placeholder,#overlay input::placeholder{color:#9692a9;opacity:1}
+#overlay .page textarea#title{font-size:20px;line-height:1.5}
+#overlay .page .toggle:checked{background:var(--accent)}
+#overlay input[type=range]{accent-color:var(--accent)}
+#overlay .page .clock-font-preview{border-color:var(--accent)}
+#overlay .dialog,#overlay .menu{background:#20202dfc;border:1px solid #ffffff16;box-shadow:0 16px 52px #0005}
+#overlay .menu button{color:var(--ink);border-color:var(--hair);min-height:48px}
+#overlay .menu button.active{color:var(--accent)}
+#overlay .menu.bottom{bottom:calc(90px + var(--safe))}
+#overlay .dialog-shade,#overlay .backdrop{background:#05040b88}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#app>.calendar-glass:before{display:block;background:linear-gradient(165deg,#211c36c9,#0d0e15d9 55%,#0d0e15f2)}
+#app .tablet-views button{background:var(--surface);border-color:var(--hair);color:var(--sub);font-size:13px}
+#app .tablet-views button[aria-pressed=true],#app .focus-picker button.selected{background:var(--tint);color:#e2dcff;border-color:#77699b}
+#app .tablet-record time{color:var(--accent)}
+#app .calendar-glass .time-tick>span,#app .timetable-axis span{font-size:11px}
+#app .calendar-glass .time-tick:first-child>span{transform:none}
+#app>.screen.calendar-glass{padding-bottom:calc(94px + var(--safe))}
+@media(min-width:740px){
+ #app>.screen.calendar-glass .tablet-agenda{max-height:calc(100dvh - 224px - var(--safe))}
+ #app>.screen.calendar-glass .daily-timeline{max-height:calc(100dvh - 378px - var(--safe))}
+ #app>.screen.calendar-glass .timetable-scroll{max-height:calc(100dvh - 347px - var(--safe))}
+ #app>.screen.calendar-glass :is(.month-scroll,.statistics-board){max-height:calc(100dvh - 265px - var(--safe))}
+}
+#app .screen .calendar-stage :is(.statistics-board,.year-grid){overflow-y:auto}
+@media(max-width:739px){
+ #app .screen .calendar-stage .year-grid{max-height:calc(100dvh - 275px - var(--safe))}
+ #app .screen:has(>.calendar-presets) .statistics-board{max-height:calc(100dvh - 260px - var(--safe))}
+}
+@media(max-height:600px){
+ #app .calendar-glass .calendar-stage :is(.daily-timeline,.timetable-scroll,.month-scroll,.year-grid,.statistics-board){min-height:200px}
+ #app>.screen.calendar-glass{overflow:auto;height:auto;min-height:100dvh;padding-bottom:190px}
+}
+#app>.calendar-glass:before{clip-path:none;filter:none;opacity:1;transform:none}
+#app .task-list-screen .goal-card{padding-block:calc(var(--goal-pad,6px) + 4px)}
+:root[data-card-density=compact] #app .goal-card .task-title{font-size:13px;font-weight:550}
+:root[data-card-density=compact] #app .goal-details{margin-top:3px;gap:3px 8px}
+:root[data-card-density=relaxed] #app .goal-card .task-title{font-size:17px}
+:root[data-card-density=compact] #app .goal-card:has(.goal-origin) :is(.task-meta,.task-deadline){font-size:11px;line-height:1.3}
+:root[data-card-density=compact] #app .goal-card:has(.goal-origin) .goal-details{gap:2px 4px}
+:root[data-card-density=compact] #app .goal-card:has(.goal-progress){padding-block:4px}
+@media(min-width:1060px){#app .calendar-stage .year-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+#app .calendar-glass:not(.chain-screen) .calendar-stage :is(.daily-timeline,.timetable-scroll,.month-scroll,.year-grid,.statistics-board){min-height:175px}

@@ -394,11 +394,6 @@ body,#app { background-color:var(--bg); font-family:"PingFang SC","Microsoft YaH
 #app>.task-list-screen { padding-inline:clamp(16px,4vw,36px); max-width:960px; margin:auto }
 .task-list-screen .header h1,.chain-screen .chain-header h1 { font-size:24px; font-weight:700; letter-spacing:.02em }
 .task-list-screen .header h1 small { display:none }
-.day-summary { isolation:isolate; position:relative; overflow:hidden; display:grid; gap:3px; margin:6px 0 20px; padding:16px 20px; border-radius:20px; background:linear-gradient(115deg,#173740,#35626b 60%,#a6b8b2); color:#fff }
-.day-summary svg { position:absolute; right:0; bottom:0; width:100%; height:100%; z-index:-1; mask-image:linear-gradient(90deg,transparent 24%,black 70%) }
-.day-summary time,.day-summary span { color:#d3e9e8; font-size:13px }
-.day-summary strong { font-size:16px; font-weight:550 }
-.day-summary b { font-size:29px; margin-left:5px }
 #app .todo-filters { gap:6px; padding:0; margin:0 0 18px; background:none }
 #app .todo-filters button { flex:1; font-size:14px; min-height:38px; border-radius:12px; color:#afbdc8; background:#1a2530; box-shadow:none; border:0 }
 #app .todo-filters button.active,#app .dock .switcher .active { color:#0e3433; background:#8be2ce; font-weight:700; box-shadow:none }
@@ -415,12 +410,12 @@ body,#app { background-color:var(--bg); font-family:"PingFang SC","Microsoft YaH
 #app .chain-week { padding:10px }
 #app .chain-screen { --schedule-planned:#99dace; --schedule-fixed:#bbcce2; --schedule-complete:#d6c2ef }
 @media(min-width:740px){
- .day-summary { padding:24px 28px }
- .day-summary svg { width:440px }
+
+
  #app .task-list-screen .goal-card { padding:18px 20px }
 }
-#app .day-summary svg { stroke:none }
-#app .day-summary svg :is(circle,path) { stroke:none }
+
+
 #app>.dock .switcher button.active { background:#8be2ce!important; color:#103b37!important; box-shadow:none!important }
 #app .task-list-screen .goal-card .check:not(.checked) { border-radius:50%!important; border-color:#779aa7!important }
 #app>.dock .switcher::before { background:#8be2ce; box-shadow:0 1px 5px #10262a22 }
