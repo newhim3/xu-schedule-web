@@ -62,7 +62,6 @@ dialog::backdrop{background:#06101770;backdrop-filter:blur(6px)}
 #themes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
 #themes button{display:grid;justify-items:start;padding:14px;gap:3px;border:1px solid var(--line);border-radius:15px;font-weight:600}
 #themes i{width:32px;height:32px;border-radius:50%;margin-bottom:10px;background:linear-gradient(145deg,#eadfc8 45%,#cd593c 45% 60%,#315451 60%)}
-#themes [data-style=metal] i{background:linear-gradient(45deg,#1b2cd6,#fff,#1732e6)}
 #themes [data-style=lake] i{background:linear-gradient(#b6d1d3,#234655)}
 #themes [data-style=coast] i{background:linear-gradient(#54a7dd 50%,#fff9ee 50% 75%,#e76243 75%)}
 #themes [aria-pressed=true]{border-color:var(--accent)}
@@ -81,21 +80,7 @@ textarea,input{background:transparent;border:1px solid var(--line);border-radius
 .ink .days [aria-pressed=true]{background:none;color:var(--accent)}
 .ink .days [aria-pressed=true] b{background:var(--accent);color:white;border-radius:50%;width:32px;line-height:32px;margin:-6px 0}
 .ink .entry time{font-family:Georgia,serif;font-size:16px}
-.metal{--paper:#f9f9f8;--ink:#16171b;--accent:#233bef;--sub:#666772;--hero:#233bef;--head:white}
-.metal #art{inset:0 -2% auto auto;width:60%;aspect-ratio:1;height:auto;top:54%;transform:translateY(-50%);background:url(metal.png) center/contain no-repeat}
-.metal #art.gpu{background:none}
-.metal .date b{font:700 clamp(80px,24vw,124px)/.92 Arial;letter-spacing:-.095em}
-.metal #heading{top:45%}
-.metal #style{letter-spacing:.02em}
-.metal #style i{border:0;border-radius:0;transform:skew(-20deg);background:repeating-linear-gradient(90deg,#fff 0 3px,transparent 3px 6px);box-shadow:none}
-.metal #add{border:0;background:#e0ff54;color:#151923}
-.metal .days [aria-pressed=true]{border-radius:10px}
-.metal .days{border:0}
-.metal .quick{border-radius:15px;background:#17181c}
-.metal .quick button:last-child{background:#dfff53}
-.metal .entry time{font-weight:700;color:var(--ink)}
-.metal #digits{text-shadow:0 2px 14px #1c269955;font:bold clamp(45px,13vw,80px)/1 Arial}
-.metal .row{min-height:64px}
+
 .lake{--ink:#f4faf8;--sub:#afc3c6;--paper:#10232a;--accent:#b2ead6;--line:#d5e9f21c;--head:#fff;--hero:transparent;color-scheme:dark}
 .lake #shell{background:linear-gradient(#10293966,transparent 40%,#112630c7 68%,#10232a),url(../background-lake.jpg) center/cover}
 .lake #hero{height:clamp(240px,35svh,430px)}
@@ -134,7 +119,6 @@ textarea,input{background:transparent;border:1px solid var(--line);border-radius
  #shell #content{padding:32px clamp(26px,4vw,86px) 130px;overflow:auto;height:100dvh;border-radius:0}
  nav{left:42%;padding-block:16px}
  #shell #art:not(.gpu) canvas[data-depth]{width:155%;left:-35%}
- .metal #art{width:92%;top:62%;right:4%}
  #shell #heading{top:23%;left:8%}
  .lake #shell #heading{left:0}
  .coast #shell #heading{top:20%}
@@ -169,16 +153,13 @@ textarea,input{background:transparent;border:1px solid var(--line);border-radius
  .coast .date strong{font-size:19px}
  .coast #heading small{font-size:11px}
 }
-@media(max-width:360px){body{--pad:16px}.date>div{gap:2px}.entry{gap:10px}.metal .date b{font-size:72px}.ink .date{gap:9px}.ink #heading small{font-size:10px}.coast #heading{top:34%}}
+@media(max-width:360px){body{--pad:16px}.date>div{gap:2px}.entry{gap:10px}.ink .date{gap:9px}.ink #heading small{font-size:10px}.coast #heading{top:34%}}
 @media(max-height:650px){#style,#add{height:34px}#add{width:34px}.lake #heading{top:34%}}
 @media(max-width:759px){
  #scroll{height:calc(100% - 65px - env(safe-area-inset-bottom));padding-bottom:14px}
  .lake #scroll{background:#10232a}
  .lake #content{min-height:calc(100% - 210px)}
  .lake #hero{height:clamp(234px,33svh,350px)}
- .metal .quick,.lake .quick{padding:13px 16px}
- .metal .row,.lake .row{min-height:62px}
- .metal .entry,.lake .entry{padding:10px 0}
  .row{min-height:66px}
  .entry{padding:12px 0}
  .section{padding:12px 0 4px}
@@ -191,4 +172,72 @@ textarea,input{background:transparent;border:1px solid var(--line);border-radius
 @media(prefers-reduced-motion:no-preference){
  .pick[aria-pressed=true],nav button[aria-current=true] svg{animation:markIn .25s ease-out}
  @keyframes markIn{from{opacity:.55;translate:0 2px}}
+}
+/* Summer bay */
+.summer{--ink:#20384b;--sub:#637483;--paper:#fffdf7;--accent:#205d88;--hero:#28629b;--head:#fff;--line:#32425619}
+.summer #hero{height:auto;aspect-ratio:1.5;width:100%}
+.summer #art{background:linear-gradient(115deg,#052d592d,transparent 58%),url(summer.png) center/cover}
+.summer #heading{top:34%;text-shadow:0 1px 10px #05386d46}
+.summer-date{display:flex;align-items:center;gap:15px}
+.summer-date strong{font:400 clamp(49px,15.5vw,78px)/1 Georgia,serif;letter-spacing:-.05em}
+.summer-date div{display:grid;gap:4px;margin-top:6px}
+.summer-date b{font-size:16px;font-weight:500}
+.summer #style{font-family:var(--serif);font-size:17px}
+.summer #style i{box-shadow:none;background:#ffdf9e;border:0;width:13px;height:13px}
+.summer #add{background:#14365a52;border-color:#fffe;backdrop-filter:blur(12px)}
+.summer #content{border-radius:21px 21px 0 0;margin-top:-15px}
+.summer .days{padding:14px 0 12px}
+.summer .days [aria-pressed=true]{background:#225b80;color:white;border-radius:14px;box-shadow:0 4px 11px #18486222}
+.summer .section h2{font:700 18px var(--serif)}
+.summer .entry time{font:16px Georgia,serif;color:#395976;min-width:53px}
+.summer .entry{gap:14px}
+.summer .entry>div{border-left:1px solid #4759612b;padding-left:17px;position:relative}
+.summer .entry>div:before{content:'';position:absolute;top:7px;left:-4px;width:7px;height:7px;border-radius:50%;background:#92aeaf;box-shadow:0 0 0 3px var(--paper)}
+.summer .upcoming .entry>div:before{background:#db6a35;box-shadow:0 0 0 4px #ffe2cc}
+.summer .upcoming time{color:#b45125}
+.summer .entry b{font-weight:550}
+.summer .done .entry{opacity:.76}
+.summer #art i{position:absolute;background:#fff9d1;height:1px;border-radius:100%;box-shadow:0 0 4px #ffefaf;opacity:0}
+#themes [data-style=summer]{grid-column:1/-1;background:linear-gradient(95deg,#0b3d71b5,transparent 80%),url(summer.png) center 58%/cover;color:#fff;min-height:95px;align-content:center;font-size:18px;text-shadow:0 1px 4px #0005}
+#themes [data-style=summer] small{color:inherit}
+#themes [data-style=summer] i{display:none}
+#themes [data-style=stars] i{background:radial-gradient(circle at 66% 35%,#ffcf9f 17%,transparent 19%),linear-gradient(155deg,#171628 28%,#c1a3ef 55%,#24214d 58%,#675591)}
+#options{max-height:92dvh;overflow:auto}
+.stars{--hero:#0e0f19;--head:#f9f7ff;--paper:#0d0e15;--ink:#f5f2fc;--sub:#adaac3;--accent:#c6baff;--line:#e1dbff19;color-scheme:dark}
+.stars #hero{height:clamp(245px,33svh,364px)}
+.stars #art canvas{left:0;width:100%}
+.stars #hero:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,var(--paper),transparent 22%),linear-gradient(90deg,#0d0e1599,transparent 59%);z-index:0}
+.stars #heading{z-index:1;top:40%}
+.stars .date{display:flex;gap:14px;align-items:center}
+.stars .date b{font:300 66px Arial;letter-spacing:-.06em}
+.stars .date strong{font-size:18px}
+.stars .date>div{margin-top:0;gap:2px}
+.stars #add{background:var(--accent);color:#1b1635;border:none}
+.stars .days [aria-pressed=true]{border-radius:15px}
+.stars .entry b{font-weight:500}
+.stars #style i{background:linear-gradient(#fff7d3,#fe9270);box-shadow:0 0 15px #ffaf8e88;border:none}
+.stars .upcoming time{color:#ffba9b}
+@media(prefers-reduced-motion:no-preference){
+ .summer #art i{animation:glint 3.8s ease-in-out infinite}
+ @keyframes glint{0%,100%,60%{opacity:0;scale:.4}30%{opacity:.9;scale:1.25}}
+ .row .check[aria-pressed=true] i{transition:background-color .2s}
+}
+@media(min-width:760px){
+ .summer #shell #hero{height:100dvh;aspect-ratio:auto}
+ .summer #art{background-position:62% center}
+ .summer #content{margin:0;border-radius:0}
+ .summer #shell #heading{top:17%}
+ .summer #art i{display:none}
+ .stars #shell #hero #art canvas{width:100%;left:0}
+}
+@media(max-width:359px){
+ .summer header{padding-block:5px}
+ .summer #heading{top:36%}
+ .summer .entry{gap:5px}
+ .summer .entry>div{padding-left:12px}
+}
+@media(max-width:759px){
+ .summer #shell:not([data-tab="0"]) #heading{top:33%}
+ .summer #digits{font-size:44px}
+ .summer #heading h1{font-size:28px;margin-top:4px}
 }

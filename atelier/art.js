@@ -72,14 +72,19 @@ function coast(host){
 function lake(host){
  const c=layer(host,2);for(let i=0;i<4;i++){let x=271+i*19,y=(innerWidth>=760?112:83)+Math.sin(i)*9;path(c,'M'+x+' '+y+'q4 -1 7 3q3 -4 7 -4',null,'#eaf4f2',1)}
 }
-let metalReady;
+
 function art(name){
  cleanup();const host=document.querySelector('#art');host.replaceChildren();
- let sculpture,ended=false,frame,last=0,t=0,aim=0,dx=0;
- if(name==='metal'){
-  if(!metalReady)metalReady=new Promise(resolve=>{const script=document.createElement('script');script.onload=resolve;script.src='metal.js';document.head.append(script)});
-  metalReady.then(()=>{if(!ended)try{sculpture=window.sculpt(host);host.classList.add('gpu')}catch{host.classList.remove('gpu')}})
- }else ({ink,coast,lake})[name](host);
+ updateSky=()=>{};
+ if(name==='summer'){
+  for(const [x,y,w,d] of [[63.1,65,4,0],[65,67,2,-2],[64,70,3,-1],[62,73,1,-2.5],[63.5,71.6,1.8,-.5]]){
+   const ray=document.createElement('i');ray.style.cssText='left:'+x+'%;top:'+y+'%;width:'+w+'%;animation-delay:'+d+'s';host.append(ray)
+  }
+  cleanup=()=>{};return
+ }
+ if(name==='stars'){cleanup=nightSky(host,name);return}
+ let ended=false,frame,last=0,t=0,aim=0,dx=0;
+ ({ink,coast,lake})[name](host);
  const layers=[...host.querySelectorAll('canvas')];
  const move=e=>{const box=host.getBoundingClientRect();aim=(e.clientX-box.x)/box.width-.5};
  const hero=host.parentElement;hero.onpointermove=move;hero.onpointerleave=hero.onpointerup=()=>aim=0;
@@ -87,7 +92,7 @@ function art(name){
   if(ended)return;
   frame=requestAnimationFrame(tick);if(motion.matches||now-last<40||document.hidden||host.getBoundingClientRect().bottom<0)return;
   t+=Math.min(60,now-last)/1000;last=now;dx+=(aim-dx)*.09;
-  sculpture?.paint(t,dx);
+  
   for(const el of layers){const z=+el.dataset.depth;
    let shift=dx*z*3+Math.sin(t*.22+z)*z*.48;
    if(el.className==='train')shift+=((t*19+345)%910)-345;
@@ -96,5 +101,5 @@ function art(name){
   }
  }
  frame=requestAnimationFrame(tick);
- cleanup=()=>{ended=true;cancelAnimationFrame(frame);sculpture?.free();host.classList.remove('gpu')}
+ cleanup=()=>{ended=true;cancelAnimationFrame(frame);hero.onpointermove=hero.onpointerleave=hero.onpointerup=null;}
 }
