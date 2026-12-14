@@ -1,4 +1,4 @@
-# 执律蓉 · 1.15.1
+# 执律蓉 · 1.15.2
 
 [打开日程](https://newhim3.github.io/xu-schedule-web/) · 手机、平板、电脑使用同一网址，浏览器按可用宽度切换布局。
 
@@ -12,9 +12,9 @@
 
 ## 安装
 
-[安卓手机](https://github.com/newhim3/xu-schedule-web/releases/download/v1.15.1/xu-phone-1.15.1.apk) · [安卓平板](https://github.com/newhim3/xu-schedule-web/releases/download/v1.15.1/xu-tablet-1.15.1.apk) · [电脑与 iPad 网页版](https://newhim3.github.io/xu-schedule-web/)
+[安卓手机](https://github.com/newhim3/xu-schedule-web/releases/download/v1.15.2/xu-phone-1.15.2.apk) · [安卓平板](https://github.com/newhim3/xu-schedule-web/releases/download/v1.15.2/xu-tablet-1.15.2.apk) · [电脑与 iPad 网页版](https://newhim3.github.io/xu-schedule-web/)
 
-晴岚主题下开启「液态玻璃材质」，日历会显示晚霞和磨砂面板。关闭材质可恢复浅色纸面。进入「设置」关闭「晴岚主题」即可恢复深色星幕。日视图、课表周视图、月视图、年视图与数据板均保留，平板和电脑在右侧显示当天安排。专注表盘按计时秒数走动，支持系统减少动态效果。原 studio 预览链接会自动进入主应用。
+晴岚主题下开启「液态玻璃材质」，日历默认使用「晴岚晚霞」整幅插画和磨砂面板。可在设置中更换背景，晴岚和星幕分别记忆背景。关闭材质可恢复浅色纸面。进入「设置」关闭「晴岚主题」即可恢复深色星幕。日视图、课表周视图、月视图、年视图与数据板均保留，平板和电脑在右侧显示当天安排。专注表盘按计时秒数走动，支持系统减少动态效果。原 studio 预览链接会自动进入主应用。
 
 升级前请导出备份，按原安装的版本覆盖安装。平板独立包与手机版包名不同，平板上原来安装手机版的用户可继续使用手机包自动适配大屏。
 
@@ -24,7 +24,7 @@
 
 ### 个人云同步
 
-1. 在原手机「设置 → 备份与恢复」导出完整备份。Android v1.12.4 可使用[新版安装包](https://github.com/newhim3/xu-schedule-web/releases/download/v1.15.1/xu-phone-1.15.1.apk)覆盖安装，保留原应用。
+1. 在原手机「设置 → 备份与恢复」导出完整备份。Android v1.12.4 可使用[新版安装包](https://github.com/newhim3/xu-schedule-web/releases/download/v1.15.2/xu-phone-1.15.2.apk)覆盖安装，保留原应用。
 2. 由 newhim3 在 [GitHub 生成细粒度令牌](https://github.com/settings/personal-access-tokens/new)，仅选私有仓库 xu-schedule-data，Contents 设为 Read and write。令牌只填入应用。每台设备可以使用独立令牌。
 3. 先在有原始数据的手机上进入「设置 → 备份与恢复 → 私人云同步」，填令牌和自定的至少 12 位同步口令。完成后再连接其他设备，口令必须相同。口令无法找回，务必保存。令牌和派生密钥保存在当前设备的本地存储中，仅在自己的设备上登录，停用时退出登录。
 4. 本地修改后、联网和返回前台时同步。前台空闲时每 45 秒检查一次。专注中暂停同步。若同一记录发生冲突，点「立即同步」选择版本。同步范围包括任务、日历、感悟、已结束专注和课程，外观设置各设备独立。
