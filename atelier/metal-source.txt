@@ -1,0 +1,27 @@
+import * as T from 'three';
+window.sculpt=function(target){
+ const renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(300,300,false);
+ const scene=new T.Scene(),camera=new T.OrthographicCamera(-2.38,2.38,2.38,-2.38,0.1,20); camera.position.z=6;
+ const geo=new T.TorusKnotGeometry(1.05,.43,280,48,2,3);
+ const mat=new T.ShaderMaterial({
+ vertexShader:`varying vec3 N; varying vec3 P;
+ void main(){N=normalMatrix*normal;vec4 v=modelViewMatrix*vec4(position,1.);P=v.xyz;gl_Position=projectionMatrix*v;}`,
+ fragmentShader:`varying vec3 N;varying vec3 P;
+ void main(){
+ vec3 n=normalize(N), r=reflect(normalize(vec3(P.xy*.065,-1.)),n);
+ float y=r.y+.16*r.x+.16*sin(r.z*4.+r.x);
+ vec3 col=mix(vec3(.045,.08,.28),vec3(.78,.89,1.),smoothstep(-.19,.96,y));
+ col=mix(col,vec3(.98,.98,1.),smoothstep(.18,.25,y)*(1.-smoothstep(.52,.72,y)));
+ col=mix(col,vec3(.02,.022,.10),smoothstep(.64,.72,y)*(1.-smoothstep(.72,.81,y)));
+ if(y<-.13)col=mix(vec3(.85,.93,1.),vec3(.025,.032,.13),smoothstep(-.99,-.135,y));
+ col+=vec3(.72,.67,.58)*exp(-pow(abs(y+.38)*19.,2.));
+ col+=vec3(.7,.88,1.)*pow(max(0.,dot(r,normalize(vec3(-1.,.52,-.55)))),22.);
+ col+=vec3(.55,.42,.28)*pow(max(0.,dot(r,normalize(vec3(1.,.1,.35)))),24.);
+ col=mix(col,vec3(.55,.68,1.),.72*pow(1.-abs(n.z),3.));
+ col*=.78+.22*smoothstep(-7.,-5.,P.z);
+ gl_FragColor=vec4(col,1.);}`});
+ const mesh=new T.Mesh(geo,mat);scene.add(mesh);target.append(renderer.domElement);
+ const paint=(t,x)=>{mesh.rotation.set(.4+Math.sin(t*.42)*.3,.42+t*.22+x*.52,-.53+t*.11);renderer.render(scene,camera)};
+ paint(0,0);return {paint,free(){mat.dispose();geo.dispose();renderer.dispose();renderer.forceContextLoss()}};
+}
