@@ -1,0 +1,214 @@
+/* 晴岚 · 海边手记 */
+.summer{
+ --ink:#243f4c;--paper:#fffbf1;--sub:#536e74;--accent:#205f75;
+ --line:#997e5229;--tea:#b54c25;--sky:#286780;--leaf:#476f63;
+ --hand:"LXGW WenKai","Kaiti SC",STKaiti,KaiTi,serif;
+ --numbers:Georgia,"Times New Roman",serif;
+ --wash:linear-gradient(110deg,#fcdfad88,#ffefc1a6 60%,#f7ce8c4d);
+ font:16px/1.45 var(--hand);font-synthesis:none;
+}
+.summer :is(h1,h2,strong,b,.note,.entry b,.summer-date b,#style){font-family:var(--hand);font-weight:400}
+.summer :is(.summer-date strong,#digits,.entry time,.days b,.section h2 small,.pick span,input[type=time]){font-family:var(--numbers);font-variant-numeric:tabular-nums}
+.summer #scroll{background-color:var(--paper)}
+.summer #heading{letter-spacing:.035em}
+.summer #heading small{font-size:14px}
+.summer #heading b{font-size:18px}
+.summer #style{font-size:19px;letter-spacing:.1em}
+.summer #style i{width:12px;height:12px;box-shadow:0 0 0 3px #ffebac42,0 0 16px #ffda95a1}
+.summer #add{border-radius:47% 52% 48% 50%;background:#fff9e9ed;color:#265b72;border:1px solid #fffae6;box-shadow:0 3px 12px #3d3e5720;font:24px Arial}
+.summer :is(#content,dialog){
+ background:radial-gradient(ellipse 100% 280px at 0 0,#f9e7c35c,transparent),linear-gradient(130deg,#fffcf4,#fcf7eb);
+}
+.summer #content{padding-bottom:20px;min-height:calc(100dvh - 100vw / 1.5 - 40px);border-radius:18px 19px 0 0;box-shadow:0 -3px 15px #413f4517}
+.summer #content:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#ffc48366,transparent)}
+.summer .days{padding:11px 0 12px;border:0;position:relative}
+.summer .days:after,.summer .row:after,.summer .pick:after{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,#c6b59683 7%,#c6b59670 91%,transparent);transform:rotate(-.14deg);pointer-events:none}
+.summer .days span{font-size:14px;line-height:1.1}
+.summer .days b{font-size:19px;line-height:22px}
+.summer .days button{height:63px;gap:5px;align-content:center;overflow:hidden}
+.summer .days [aria-pressed=true]{border-radius:48% 48% 11px 11px / 32% 32% 13% 12%;color:#643b24;background:linear-gradient(#fff1bf 0%,#ffd7a0 75%,#ffe2ac);box-shadow:0 2px 4px #8d78501a;border:1px solid #d6ae7547;padding-bottom:7px}
+.summer .days [aria-pressed=true] b{font-size:21px}
+.summer .tide{position:absolute;bottom:-2px;width:105%;left:-2%;height:13px}
+.summer .section{padding:14px 0 5px;gap:5px}
+.summer .section h2,.summer dialog h2{font:400 20px/1.45 var(--hand);letter-spacing:.02em;display:flex;align-items:center;gap:5px;isolation:isolate;position:relative;width:fit-content}
+.summer .section h2:after,.summer dialog h2:after{content:"";position:absolute;bottom:2px;left:2px;right:0;height:9px;background:var(--wash);z-index:-1;transform:rotate(-1.2deg);border-radius:40% 20% 60% 26%}
+.summer .section h2 small{font-size:13px;letter-spacing:.02em;margin-left:2px}
+.summer .leaf{width:20px;height:22px;flex:none}
+.summer .section button{min-height:38px;color:var(--sky);font-size:14px;display:flex;align-items:center;gap:4px;position:relative;padding-inline:10px}
+.summer .section button:before{content:"";position:absolute;inset:4px 0;transform:rotate(-.8deg);border:1px solid #7da1aa77;background:#8ec1c515;border-radius:17px 14px 16px 12px / 14px 17px 13px 15px}
+.summer .section button[aria-pressed=true]{color:#974321}
+.summer .section button[aria-pressed=true]:before{background:#f2a74820;border-color:#d98c54a6}
+.summer .section button svg{width:16px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-width:1.5}
+.summer .row,.summer .pick{position:relative;border:none;isolation:isolate}
+.summer .row{min-height:69px}
+.summer .row:after{left:67px;right:3px}
+.summer .entry{padding:11px 0;gap:9px}
+.summer .entry time{min-width:49px;font-size:16px;color:#496578}
+.summer .entry>div{flex:1;border:none;padding-left:17px}
+.summer .entry>div:before{top:10px;left:-3px;width:6px;height:6px;background:#729e99;box-shadow:0 0 0 3px var(--paper);border-radius:41% 54% 45% 55%}
+.summer .entry>div:after{content:"";position:absolute;top:-14px;bottom:-14px;left:0;border-left:1px dashed #bdb3998f;z-index:-1}
+.summer .row:first-of-type .entry>div:after{top:13px}
+.summer .row:last-of-type .entry>div:after{bottom:calc(100% - 12px)}
+.summer .entry b{font:400 18px/1.38 var(--hand);letter-spacing:.025em}
+.summer .entry small{font-size:13px;line-height:1.5;margin-top:2px;color:var(--sub)}
+.summer .upcoming .entry>div:before{box-shadow:0 0 0 3px #ffe7bf,0 0 0 4px #e1a56270}
+.summer .upcoming .entry b{background:linear-gradient(transparent 72%,#ffd68b66 72%);width:fit-content}
+.summer .upcoming time{color:var(--tea)}
+.summer .check i,.summer .done .check i{width:28px;height:28px;border:0;background:none;color:#708d91}
+.summer :is(.check i,.pick span) svg{height:27px;width:27px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.summer .rim{stroke-width:1.35}
+.summer .stroke{stroke-width:2.7}
+.summer .check[aria-pressed=false] .stroke{display:none}
+.summer :is(.done .check,.pick[aria-pressed=true]) .rim{fill:#d9e9df;stroke:#709988}
+.summer .stroke{stroke:#36745d}
+.summer .done .entry{opacity:.87}
+.summer .done .entry b{text-decoration-color:#879a92}
+.summer #shell nav{
+ background:linear-gradient(#fffbf128,#fffbf100),url(meadow.png) center bottom / 100% 100% no-repeat,var(--paper);
+ border:0;box-shadow:0 -1px 0 #b9a88129,0 -8px 15px #fff9ee8c;
+ padding:5px 6% calc(27px + env(safe-area-inset-bottom));min-height:84px
+}
+.summer nav button{color:#425f66;position:relative;gap:1px;font-size:14px;line-height:18px;min-height:51px;place-content:center}
+.summer nav button svg{width:29px;height:29px;stroke:#45636b;stroke-width:1.5;opacity:.8;filter:saturate(.65)}
+.summer nav button[aria-current=true]{color:#964221;font-weight:400}
+.summer nav button[aria-current=true] svg{opacity:1;stroke:#6c4932;filter:drop-shadow(0 2px 2px #d591552a);transform:rotate(-5deg)}
+.summer nav button[aria-current=true] span{background:linear-gradient(transparent 62%,#ffdc91a6 62%);padding-inline:4px}
+.summer nav span{text-shadow:0 1px 3px #fff,0 0 5px white}
+.summer .session{padding-block:27px 8px;position:relative}
+.summer .session h2{font-size:23px}
+.summer .session progress{width:min(94%,320px);height:6px;display:block;appearance:none;background:#d9e5df;border:none;border-radius:50px;overflow:hidden}
+.summer progress::-webkit-progress-bar{background:#d9e5df}
+.summer progress::-webkit-progress-value{background:linear-gradient(90deg,#488393,#92b7a5,#f2b05f)}
+.summer :is(.session button,.save){font:400 17px var(--hand);border-radius:25px 18px 24px 18px;padding:11px 28px}
+.summer :is(.primary,.save){background:linear-gradient(115deg,#255a74,#367a84);color:#fffdf3;box-shadow:inset 0 0 0 3px #286176,inset 0 0 0 4px #b8d9ce96,0 4px 9px #38657822}
+.summer .pick{font-size:17px;min-height:53px;padding:0 14px}
+.summer .pick[aria-pressed=true]{color:#265c56;background:linear-gradient(96deg,#d9e9dc99,#dcebe0aa 76%,#eff1d77a);border-radius:16px 9px 14px 8px}
+.summer .pick span{font-size:14px;color:var(--sub);display:flex;justify-content:flex-end}
+.summer .note{position:relative;border:1px solid #c4b39082;border-radius:4px 8px 6px 4px;padding:19px 20px 25px;margin:17px 0 5px;background:#fffdf5;box-shadow:0 5px 12px #71592f09,2px 3px 0 #e9ddc666}
+.summer .note:before{content:"";position:absolute;top:-7px;right:18px;width:59px;height:17px;transform:rotate(5deg);background:repeating-linear-gradient(105deg,#adcfc66b 0 6px,#acd3c749 6px 10px)}
+.summer .note:nth-child(odd):before{transform:rotate(-6deg);background:#f2c68475}
+.summer .note small{font-size:14px;color:var(--leaf)}
+.summer .note p{line-height:32px;font-size:18px;background:repeating-linear-gradient(transparent 0 31px,#e4dccb 31px 32px)}
+.summer dialog{font-family:var(--hand);border:1px solid #e3d6ba;box-shadow:0 18px 70px #233b4554;border-radius:20px 15px 17px 14px;padding:25px 23px 47px;isolation:isolate}
+.summer dialog:before{content:"";position:absolute;bottom:0;left:0;right:0;height:95px;background:url(meadow.png) center bottom/100% 100%;z-index:-1;mask-image:linear-gradient(transparent,#000)}
+.summer dialog::backdrop{background:#253a4a58;backdrop-filter:blur(5px)}
+.summer dialog :is(label,p){font-size:15px;line-height:1.55}
+.summer dialog textarea,.summer input{color:var(--ink);border:1px solid #b0a38a91;border-radius:8px 10px 9px 12px;font:17px/28px var(--hand);padding:9px 13px;background-color:#fffef8}
+.summer dialog textarea{background:repeating-linear-gradient(#fffef8 0 27px,#e6e2d5 27px 28px) 0 8px;resize:vertical}
+.summer dialog :is(input,textarea):focus{outline:2px solid #6e9ca488;outline-offset:1px}
+.summer form{gap:16px}
+.summer .time-presets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.summer .time-presets button{min-height:39px;border-radius:10px;font:14px var(--numbers);border:1px solid #9aaca778}
+.summer .time-presets button[aria-pressed=true]{background:#fbe2b3;color:#803c24;border-color:#d6965d}
+.summer #themes button{font-weight:400;font-size:17px}
+.summer #themes small{font-size:13px}
+.summer #themes [aria-pressed=true]{outline:2px solid #397281;outline-offset:1px}
+.summer #options a{display:inline-block}
+@media(max-width:759px){
+ .summer #scroll{height:calc(100% - 84px - env(safe-area-inset-bottom))}
+ .summer #shell:has(.scrolled) header{background:#fffcf1f7;box-shadow:0 4px 14px #74561b12}
+ .summer #shell:has(.scrolled) header button{color:var(--ink)}
+ .summer #shell:has(.scrolled) #style i{background:#eeac56}
+}
+@media(min-width:760px){
+ .summer #shell nav{padding-inline:5%;padding-bottom:32px}
+ .summer #shell #content{padding-bottom:138px}
+ .summer .entry{min-height:78px}
+ .summer .entry>div:after{top:-20px;bottom:-20px}
+ .summer .days{max-width:530px;margin:auto}
+ .summer .days button{max-width:56px;justify-self:center;width:100%}
+}
+@media(max-width:355px){.summer .section h2{font-size:17px}.summer .section button{font-size:13px}.summer .entry b{font-size:16px}.summer .entry small{font-size:12px}.summer .entry time{min-width:43px;font-size:15px}.summer .entry>div{padding-left:13px}.summer .entry{gap:7px}.summer #heading small{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){
+ .summer .days [aria-pressed=true] .tide{animation:wash 480ms ease-out}
+ @keyframes wash{from{translate:0 9px}to{translate:0}}
+ .summer .check[aria-pressed=true] .stroke{stroke-dasharray:34;animation:draw-tick 280ms ease-out}
+ @keyframes draw-tick{from{stroke-dashoffset:34}to{stroke-dashoffset:0}}
+}
+
+/* Three views of the same town */
+.summer #shell:not([data-tab="0"]) #art{
+ background:linear-gradient(117deg,#0d253848,transparent 53%),url(village.png);
+ 
+ background-size:100% 100%,100% 302%;
+ background-repeat:no-repeat;
+}
+.summer #shell:not([data-tab="0"]) #art i{display:none}
+.summer #shell[data-tab="1"] #art{background-position:center,center 0%}
+.summer #shell[data-tab="2"] #art{background-position:center,center 50%}
+.summer #shell[data-tab="3"] #art{background-position:center,center 100%}
+.summer #shell[data-tab="2"] #art:before{content:"";position:absolute;inset:0;background:linear-gradient(138deg,#062e38a1,transparent 52%)}
+.summer #shell[data-tab="1"] #heading{top:39%}
+.summer #shell[data-tab="1"] #digits{font-size:clamp(37px,11vw,60px);letter-spacing:-.04em}
+.summer #shell[data-tab="1"] #content{background:linear-gradient(150deg,#fbf5e7,#fffdf5 57%,#eaf3ec)}
+.summer .session{padding-top:22px}
+.summer .session .minutes{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px}
+.summer .session .minutes button{font:15px var(--hand);border:1px solid #b1c1ba;padding:8px 14px;border-radius:20px;min-height:40px;color:var(--leaf)}
+.summer .session .minutes [aria-pressed=true]{background:#d9e9dd;color:#194b45;border-color:#659787;box-shadow:inset 0 -2px 0 #96c2a6;opacity:1}
+.summer .session progress{width:min(100%,320px);height:5px;margin:18px auto}
+.summer .session [data-reset]{border:1px solid #c7c1ad;color:#5c695e;margin-right:16px}
+.summer #shell[data-tab="2"] #content{background:linear-gradient(135deg,#fff9e6,#fff9ef 40%,#f6f4df);padding-top:3px}
+.summer [data-tab="2"] .row{border-radius:4px 12px 8px 5px;background:#fffef8;border:1px solid #e1d9c6;margin:8px 0;box-shadow:1px 3px 0 #8362390a;padding-inline:7px 13px;gap:6px}
+.summer [data-tab="2"] .entry>div{padding-left:0}
+.summer [data-tab="2"] :is(.row,.entry>div):after,.summer [data-tab="2"] .entry>div:before{display:none}
+.summer [data-tab="2"] .row .check{margin:0}
+.summer [data-tab="2"] .entry time{font-size:14px}
+.summer [data-tab="2"] .entry small{display:flex;align-items:baseline;gap:3px}
+.summer [data-tab="2"] .row.upcoming{background:linear-gradient(98deg,#ffedc6,#fff9e9);border-color:#e7bd7b}
+.summer [data-tab="2"] .row.upcoming:before{content:"";position:absolute;right:12px;top:-6px;width:44px;height:13px;background:repeating-linear-gradient(110deg,#ee905078 0 5px,#ffb67780 5px 9px);transform:rotate(6deg)}
+.summer .finished{margin:22px 2px 12px;color:var(--leaf);display:flex;align-items:center;gap:10px}
+.summer .finished:after{content:"";height:1px;background:var(--line);flex:1}
+.summer [data-tab="2"] .row.done{background:#e9eee4}
+.summer #shell[data-tab="3"]{--ink:#fff2d3;--sub:#b7c8de;--accent:#ffdc98;--paper:#101d39;--sky:#f2cf91;--line:#ffffff20}
+.summer #shell[data-tab="3"] #content{background:radial-gradient(ellipse at top right,#263f64,transparent 75%),#11223e;color:var(--ink)}
+.summer #shell[data-tab="3"] #content:before{background:linear-gradient(90deg,transparent,#e9b26663,transparent)}
+.summer #shell[data-tab="3"] .section h2:after{background:#f0b56527}
+.summer #shell[data-tab="3"] .section button:before{border-color:#c7b88c70}
+.summer #shell[data-tab="3"] .note{background:linear-gradient(125deg,#ffffff0b,#e9a25809);border:1px solid #c8d5f229;box-shadow:none;padding:18px 22px 20px;border-radius:10px}
+.summer #shell[data-tab="3"] .note:before{width:9px;height:9px;top:22px;right:21px;background:#ffdc91;box-shadow:0 0 14px #fbbe5a9c;border-radius:50%}
+.summer #shell[data-tab="3"] .note small{color:#f8ce8a}
+.summer #shell[data-tab="3"] .note p{background:repeating-linear-gradient(transparent 0 31px,#c6cee326 31px 32px)}
+.summer #shell[data-tab="3"] nav{background:linear-gradient(180deg,#12223e 20%,#101c36c4),url(village.png) center bottom / 100% auto;box-shadow:0 -1px 0 #ffffff13}
+.summer #shell[data-tab="3"] nav button{color:#b5c6e1}
+.summer #shell[data-tab="3"] nav button span{text-shadow:none}
+.summer #shell[data-tab="3"] nav [aria-current=true]{color:#ffdd94}
+.summer #shell[data-tab="3"] nav [aria-current=true] span{background:none}
+.summer #shell[data-tab="3"] nav [aria-current=true] svg{filter:drop-shadow(0 0 6px #e7af6599)}
+.summer #shell[data-tab="3"] #scroll{background:#11223e}
+.summer #shell[data-tab="3"]:has(.scrolled) header{background:#132342f7}
+@media(min-width:760px){
+ .summer #shell:not([data-tab="0"]) #art{background-size:100% 100%,auto 303%}
+ .summer #shell[data-tab="1"] #art{background-position:center,43% 0%;background-image:linear-gradient(130deg,#062335b0,transparent 68%),url(village.png)}
+ .summer #shell[data-tab="2"] #art{background-position:center,35% 50%}
+ .summer #shell[data-tab="3"] #art{background-position:center,70% 100%}
+ .summer #shell[data-tab="1"] #heading{top:22%}
+ .summer #shell[data-tab="3"] #content{padding-top:36px}
+}
+@media(max-width:355px){
+ .summer .session .minutes button{padding-inline:10px}
+ .summer #shell[data-tab="2"] #heading,.summer #shell[data-tab="3"] #heading{top:39%}
+ .summer #shell #heading small{font-size:12px}
+}
+.summer #shell[data-tab="2"] #art:before{background:linear-gradient(122deg,#082d3adb,transparent 56%)}
+.summer #shell[data-tab="2"] #heading{text-shadow:0 2px 6px #123837}
+.summer:has(#shell[data-tab="3"]) #edit{color:#f9e4bf;background:linear-gradient(145deg,#243b60,#12213a);border-color:#7f8ba358}
+.summer:has(#shell[data-tab="3"]) #edit:before{background:url(village.png) center bottom / 100% auto;opacity:.58}
+.summer:has(#shell[data-tab="3"]) #edit h2:after{background:#f8bc631e}
+.summer:has(#shell[data-tab="3"]) #edit label{color:#d3ddf0}
+.summer:has(#shell[data-tab="3"]) #edit textarea{border-color:#8fa7bf77;color:#fff4d9;background:repeating-linear-gradient(#162b48 0 27px,#384963 27px 28px) 0 8px}
+.summer:has(#shell[data-tab="3"]) .save{color:#273956;background:#ffda98;box-shadow:inset 0 0 0 3px #ffda98,inset 0 0 0 4px #cb9358}
+.summer #shell[data-tab="3"] #heading{color:#fff5dc}
+@media(min-width:760px) and (max-height:470px){
+ .summer #shell:not([data-tab="0"]) #art{background-size:100% 100%,100% 303%}
+ .summer #shell #heading{top:39%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .summer #shell #art{animation:morning 400ms ease-out}
+ @keyframes morning{from{opacity:.65}to{opacity:1}}
+}
+.summer .row .check{margin-right:0;flex:0 0 44px}
+.summer .row .entry{min-width:0}
+.summer .row .entry>div{min-width:0;overflow-wrap:anywhere}
+.summer .row .entry time{flex-shrink:0}
+.summer .row .entry b{max-width:100%}
+.summer .days button{min-width:0}
