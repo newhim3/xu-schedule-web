@@ -1,0 +1,49 @@
+:root {--bg:#0d0e15;--panel:#181923;--line:#292935;--text:#f4f3fd;--muted:#abaabb;--blue:#b8abff;--gold:#ffb38e;--card:#191922}
+#app>.task-list-screen{--pad:clamp(21px,5.5vw,46px);padding:0 var(--pad) 120px;position:relative;max-width:900px}
+.task-list-screen .header{position:absolute;top:16px;left:var(--pad);right:var(--pad);z-index:2;margin:0;padding:0}
+.task-list-screen .header h1{font-size:19px;letter-spacing:.04em}
+.task-list-screen:has(.day-summary) .header .icon-button{color:white}
+.task-list-screen:not(:has(.day-summary)) .header{position:static}
+.day-summary{display:flex;flex-direction:column;align-items:start;justify-content:center;height:clamp(260px,34svh,340px);background:none;margin:0 calc(-1 * var(--pad)) 0;padding:0 var(--pad);border-radius:0;gap:0}
+.day-summary canvas,.day-summary:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.day-summary:after{content:'';z-index:-1;background:linear-gradient(0deg,var(--bg),transparent 25%),linear-gradient(90deg,#0e0e18a1,transparent 65%)}
+.day-summary time,.day-summary span{color:#d3d0e7;font-size:13px;letter-spacing:.055em}
+.day-summary div{display:flex;align-items:baseline;gap:9px;font-size:14px;line-height:1.2;margin:3px 0}
+.day-summary b{font:300 62px/1.12 'Helvetica Neue',Arial,sans-serif;letter-spacing:-.055em;margin:0}
+#app .todo-filters{gap:26px;border-bottom:1px solid #ffffff18;margin:0 0 24px}
+#app .todo-filters button,#app .todo-filters button.active{flex:none;border-radius:0;min-height:46px;background:none;padding:0;color:#9695a9;font-size:15px;position:relative}
+#app .todo-filters button.active{color:#fff}
+.todo-filters .active:after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:#c5b5ff}
+#app .task-list-screen .group{margin:0 0 18px}
+#app .task-list-screen .group-heading{color:#b0aebe;padding:0;font-size:13px;letter-spacing:.035em;min-height:30px}
+#app .group-heading[data-label=Overdue]{color:#ffa68f}
+#app .task-list-screen .goal-card{padding:14px 0;margin:0;background:none;box-shadow:none;border:0;border-radius:0;border-bottom:1px solid #ffffff0f}
+#app .task-list-screen .goal-card .check{align-self:start;margin-top:1px}
+#app .task-list-screen .goal-card .check span{width:20px;height:20px;border:1.5px solid var(--task-color,#999);border-radius:50%}
+#app .goal-card .task-title{font-weight:500;color:#f5f4fc}
+#app .goal-card .task-meta,#app .goal-card .task-deadline{color:#a7a5b8;font-size:12px}
+#app .goal-details{margin-top:5px;gap:10px}
+#app>.dock{width:min(100%,680px);bottom:0;gap:4px;padding:10px 12px calc(10px + var(--safe));background:#11121af5;border-top:1px solid #ffffff12}
+#app>.dock:before{display:none}
+#app>.dock :is(.switcher,.round){background:none;border:0;box-shadow:none;backdrop-filter:none}
+#app>.dock .switcher{height:56px;padding:0}
+#app>.dock .switcher:before{background:none;box-shadow:none}
+#app>.dock .switcher button{display:flex;align-items:center;flex-direction:column;justify-content:center;gap:5px;font-size:11px;color:#9493a5}
+#app>.dock .switcher button svg{width:22px;height:22px;stroke-width:1.65}
+#app>.dock .switcher button.active{color:#c5b6ff!important}
+#app>.dock .round:last-child{background:#c8bbff;color:#211839;width:44px;height:44px}
+@media(prefers-reduced-motion:no-preference){
+ #app>.dock .switcher button.active svg{animation:rise .26s cubic-bezier(.2,.75,.2,1)}
+ @keyframes rise{from{translate:0 3px;opacity:.55}to{translate:0;opacity:1}}
+}
+.day-summary:after{background:linear-gradient(0deg,var(--bg),transparent 25%),linear-gradient(90deg,#0e0e18bb,transparent 61%)}
+#app>.dock .switcher svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:740px){
+ .day-summary b{font-size:78px}
+ .day-summary{border-radius:0 0 28px 28px}
+ #app>.dock{border-radius:20px 20px 0 0}
+}
+@media(prefers-reduced-motion:no-preference){
+ #app .task-list-screen .check.checked span{animation:mark .32s cubic-bezier(.16,.74,.22,1)}
+ @keyframes mark{from{box-shadow:0 0 0 0 #cabaff77}to{box-shadow:0 0 0 10px #cabaff00}}
+}
