@@ -136,3 +136,65 @@ html,body[data-theme=summer],body[data-theme=summer] #app{background-color:#f5ef
  #app .screen .calendar-presets p,#app .time-tick span,#app .screen .range-instruction{font-size:13px}
  #app>.screen[data-space=focus]:has(>.focus-mode){max-width:1200px}
 }
+
+/* Frosted calendar */
+html[data-material=glass] #app .screen.calendar-glass:not(.chain-screen){
+ --ink:#142f40;--sub:#304c5c;--line:#375e702e;
+ --frost:blur(20px) saturate(125%);
+ --rim:inset 0 1px 1px #fff, inset 1px 0 1px #ffffffaa,inset -1px -1px 1px #fff9,0 8px 24px #0a29411c;
+ isolation:isolate;
+ background:linear-gradient(155deg,#cdefff24,#ffe0af24),var(--scene) center/cover;
+}
+html[data-material=glass] #app .calendar-glass:not(.chain-screen)::before{
+ content:"";display:block;position:absolute;inset:0 0 auto;height:clamp(250px,42vh,520px);pointer-events:none;z-index:-1;
+ background:linear-gradient(100deg,#0b2b4bcb,transparent 64%,#142f467a),url(atelier/summer.png) center 74%/cover;
+ mask-image:linear-gradient(black 26%,transparent);-webkit-mask-image:linear-gradient(black 26%,transparent);
+}
+html[data-material=glass] #app .calendar-glass:not(.chain-screen) :is(.calendar-viewport,.tablet-agenda,.calendar-presets,.tablet-views button){
+ background:linear-gradient(124deg,#ffffffeb,#f3faffce 52%,#fff9efda);
+ -webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost);
+ border-color:transparent;box-shadow:var(--rim);border-radius:18px;
+}
+html[data-material=glass] #app .calendar-glass .calendar-viewport{padding-inline:clamp(4px,1vw,16px);padding-top:7px}
+html[data-material=glass] #app .calendar-glass .calendar-head{
+ background:linear-gradient(100deg,#102e4899,transparent 60%,#162e4799);
+ padding-inline:12px;text-shadow:0 1px 4px #102d4c;
+}
+html[data-material=glass] #app .calendar-glass .tablet-views button[aria-pressed=true]{background:#17596a;color:white}
+html[data-material=glass] #app .calendar-glass .tablet-record{background:#ffffff73;border-color:var(--line)}
+html[data-material=glass] #app .calendar-glass .tablet-record :is(time,strong,span){color:var(--ink)}
+html[data-material=glass] #app .calendar-glass :is(.time-block,.month-event,.timetable-event){
+ background:color-mix(in srgb,var(--event-color,#699995) 25%,#fff);
+ color:#122c3b;box-shadow:inset 0 1px 1px #fff9,0 1px 3px #123c5012;
+}
+html[data-material=glass] #app .calendar-glass :is(.time-block,.month-event,.timetable-event) :is(strong,small,span,time){opacity:1;color:inherit}
+html[data-material=glass] #app .calendar-glass .month-cell{border-color:#2b49562e}
+html[data-material=glass] #app .calendar-glass:not(.chain-screen) .tablet-agenda .calendar-presets{background:#fff6;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+html[data-material=glass] #app:has(>.calendar-glass:not(.chain-screen))>.dock{
+ background:linear-gradient(135deg,#fffffff5,#f3fbfff0 50%,#fff9eae8);
+ -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+ box-shadow:inset 0 1px 1px white,0 -4px 24px #10324726;
+}
+@media(min-width:740px){
+ html[data-material=glass] #app .calendar-glass .month-event-label{font-size:clamp(12px,1.15vw,15px)}
+ html[data-material=glass] #app .calendar-glass :is(.month-event time,.tablet-record time){font:500 clamp(10px,.9vw,13px)/1.35 Arial,sans-serif;font-variant-numeric:tabular-nums}
+}
+@media(prefers-reduced-transparency:reduce){
+ html[data-material=glass] #app .calendar-glass:not(.chain-screen) :is(.calendar-viewport,.tablet-agenda,.calendar-presets,.tablet-views button:not([aria-pressed=true])){background:#f6fafb;backdrop-filter:none}
+}
+@media(max-width:739px){
+ html[data-material=glass] #app .calendar-glass .month-event time{font:500 clamp(8px,2.15vw,11px)/1.35 Arial,sans-serif}
+ html[data-material=glass] #app .calendar-glass .calendar-viewport{border-radius:14px}
+ html[data-material=glass] #app .calendar-glass:not(.chain-screen)::before{background-position:center,74% 62%}
+}
+html[data-material=glass] #app .calendar-glass .tablet-record time{font-size:12px;padding-top:3px}
+html[data-material=glass] #app .calendar-glass :is(.range-instruction,.clock-status,.day-records-link,.timeline-toolbar button,.timeline-toolbar>span,.timetable-caption,.clock-records-link){opacity:1;color:#214555}
+
+html[data-material=glass] #app .calendar-glass .calendar-stage{min-height:0}
+@media(min-width:1440px){
+ html[data-material=glass] #app:has(>.calendar-glass:not(.chain-screen)){max-width:none}
+
+ html[data-material=glass] #app>.screen.calendar-glass:has(.tablet-agenda){max-width:none;padding-inline:max(36px,50% - 820px)}
+}
+html[data-material=glass] #app .calendar-glass .calendar-stage .timeline-toolbar>*{color:#214555}
+html[data-material=glass] #app .calendar-glass .clock-callout-time{color:#f2faff}
