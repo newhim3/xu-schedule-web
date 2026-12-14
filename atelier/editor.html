@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<base href="../"><title>事项编辑</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="chain.css"><link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="atelier/type/lxgwwenkai-regular.css"><link rel="stylesheet" href="atelier/editor.css">
+</head><body>
+<div id="app" inert></div><div id="overlay"></div><div id="toast" role="status"></div><input type="file" id="import-file" hidden>
+<script>
+// Keep the formal editor's draft memory inside the lifetime of this preview.
+const localStorage=(()=>{const values=new Map();return {getItem:key=>values.get(key)??null,setItem:(key,value)=>values.set(key,String(value)),removeItem:key=>values.delete(key)}})();
+</script>
+<script src="app.js"></script><script src="focus-core.js"></script><script src="planner.js"></script>
+<script src="focus.js"></script><script src="tablet.js"></script><script src="chain.js"></script>
+<script>
+let finish=null;
+window.beginEdit=({records,id,date,theme,task},callback)=>{
+ document.body.dataset.theme=theme;
+ data.items=structuredClone(records);
+ ui.tab=task?'todos':'calendar';ui.selected=date;ui.month=date.slice(0,7);
+ panel=null;modal=null;menu=null;
+ document.getElementById('toast').textContent='';
+ finish=callback;
+ openEditor(id);
+ if(!id&&data.settings.scheduleEditorMemory?.sourceId&&draft.kind==='event'){
+  draft.location='';delete draft.place;
+ }
+};
+new MutationObserver(()=>{
+ if(!finish||panel||modal)return;
+ const resolve=finish;finish=null;
+ resolve(structuredClone(data.items));
+}).observe(document.getElementById('overlay'),{childList:true,subtree:true});
+window.dismissEdit=()=>{
+ if(modal){modal=null;renderOverlay()}
+ else if(menu){menu=null;renderOverlay()}
+ else if(panel)actions['close-panel']();
+};
+</script></body></html>

@@ -7,6 +7,6 @@
 <div id="scroll"><section id="hero"><div id="art" aria-hidden="true"></div><div id="heading"></div></section><section id="content"></section></div>
 <nav></nav>
 </main>
-<dialog id="options"><button class="x" aria-label="关闭">×</button><h2>选择风格</h2><div id="themes"></div><p>试用版使用示例数据，改动仅保留在当前页面。切换风格不会中断计时。</p><a href="../">返回正式应用 ↗</a></dialog>
-<dialog id="edit"><form><button class="x" type="button" aria-label="关闭">×</button><h2></h2><label>内容<textarea maxlength="200" required rows="3"></textarea></label><label id="when">开始时间<input type="time" required></label><button class="save">保存</button></form></dialog>
-<script src="art.js"></script><script src="sky.js"></script><script src="summer-ui.js"></script><script src="ui.js"></script></body></html>
+<iframe title="编辑事项" id="item-editor" src="editor.html" hidden></iframe><dialog id="options"><button class="x" aria-label="关闭">×</button><h2>选择风格</h2><div id="themes"></div><p>试用版使用示例数据，改动仅保留在当前页面。切换风格不会中断计时。</p><a href="../">返回正式应用 ↗</a></dialog>
+<dialog id="edit"><form><button class="x" type="button" aria-label="关闭">×</button><h2></h2><label>内容<textarea maxlength="200" required rows="3"></textarea></label><button class="save">保存</button></form></dialog>
+<script src="art.js"></script><script src="sky.js"></script><script src="summer-ui.js"></script><script src="editor-bridge.js"></script><script src="ui.js"></script></body></html>

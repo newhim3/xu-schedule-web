@@ -41,14 +41,3 @@ function summerDetails(){
  }
  root.querySelectorAll('.pick[aria-pressed=true] span').forEach(el=>el.innerHTML=pencilTick);
 }
-function summerEditor(text){
- document.querySelector('.time-presets')?.remove();
- if(theme!=='summer'||text)return;
- const row=document.createElement('div');row.className='time-presets';
- const input=$('#when input');
- for(const t of ['08:30','12:00','14:30','19:00']){
-  const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{input.value=t;sync()};row.append(b)
- }
- function sync(){for(const b of row.children)b.setAttribute('aria-pressed',String(b.textContent===input.value))}
- input.oninput=sync;sync();$('#when').after(row);
-}

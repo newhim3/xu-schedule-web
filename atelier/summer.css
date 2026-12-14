@@ -97,9 +97,9 @@
 .summer dialog textarea{background:repeating-linear-gradient(#fffef8 0 27px,#e6e2d5 27px 28px) 0 8px;resize:vertical}
 .summer dialog :is(input,textarea):focus{outline:2px solid #6e9ca488;outline-offset:1px}
 .summer form{gap:16px}
-.summer .time-presets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.summer .time-presets button{min-height:39px;border-radius:10px;font:14px var(--numbers);border:1px solid #9aaca778}
-.summer .time-presets button[aria-pressed=true]{background:#fbe2b3;color:#803c24;border-color:#d6965d}
+
+
+
 .summer #themes button{font-weight:400;font-size:17px}
 .summer #themes small{font-size:13px}
 .summer #themes [aria-pressed=true]{outline:2px solid #397281;outline-offset:1px}

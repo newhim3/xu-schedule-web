@@ -2,13 +2,13 @@
 const $=s=>document.querySelector(s),themes={summer:'晴岚',stars:'星幕',ink:'松间',lake:'静湖',coast:'海街'},days='日一二三四五六',labels=['日程','专注','清单','感悟'];
 const marks=['M4 6h16v14H4z M8 3v5 M16 3v5 M4 11h16 M9 15h2','M12 4a8 8 0 1 1-.01 0M10 2h4 M12 8v5l3 2','M4 5h16v15H4z M8 12l3 3 5-6','M5 20l1-5L17 4q1-1 3 1t1 3L10 19zM14 7l4 4'];
 const icon=(i)=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+marks[i]+'"/></svg>';
-const safe=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const safe=s=>s.replaceAll('&','&amp;').replaceAll(String.fromCharCode(34),'&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const now=new Date(),date=n=>new Date(now.getFullYear(),now.getMonth(),now.getDate()+n),two=n=>String(n).padStart(2,'0');
 let duration=1500;let hideDone=false,activeItem=null;let tab=0,day=0,week=0,theme='ink',editing=null,goal=0,end=0,left=duration;
 const model=new Map(),notes=['一件事做得足够慢，才看得清哪些步骤可以省掉。','今天沿着河边走了一段，想到一个更简洁的开场。'];
-function list(){
- if(!model.has(day))model.set(day,(day===0?[['08:30','整理晨读笔记','30 分钟','书房',true],['10:00','设计方案评审','1 小时','三楼会议室'],['14:30','完成项目草图','90 分钟','工作室'],['17:00','沿江慢跑','40 分钟','滨江公园'],['20:00','读完《悉达多》','1 小时','家']]:day%2?[['09:30','一周计划','30 分钟','书房'],['15:00','城市摄影','2 小时','老街']]:[['11:00','整理素材','1 小时','工作室'],['18:30','和朋友吃饭','90 分钟','南门']]).map(([time,title,length,place,done=false])=>({time,title,length,place,done})));
- return model.get(day)
+function list(n=day){
+ if(!model.has(n))model.set(n,(n===0?[['08:30','整理晨读笔记','30 分钟','书房',true],['10:00','设计方案评审','1 小时','三楼会议室'],['14:30','完成项目草图','90 分钟','工作室'],['17:00','沿江慢跑','40 分钟','滨江公园'],['20:00','读完《悉达多》','1 小时','家']]:n%2?[['09:30','一周计划','30 分钟','书房'],['15:00','城市摄影','2 小时','老街']]:[['11:00','整理素材','1 小时','工作室'],['18:30','和朋友吃饭','90 分钟','南门']]).map(([time,title,length,place,done=false])=>sampleRecord({time,title,length,place,done},n)));
+ return model.get(n)
 }
 function clock(){
  if(end){left=Math.max(0,Math.ceil((end-Date.now())/1000));if(!left){end=0;render()}}
@@ -33,38 +33,37 @@ function render(){
  $('#heading').innerHTML=tab===1?'<small>'+caption+'</small><strong id="digits"></strong>':tab===0?'<div class="date"><b>'+num+'</b><div><strong>'+caption+'</strong><small>'+two(d.getMonth()+1)+' 月 · '+d.getFullYear()+'</small></div></div>':'<small>'+dateLabel+'</small><h1>'+caption+'</h1>';
  if(theme==='summer'&&tab===0)$('#heading').innerHTML='<div class="summer-date"><strong>'+d.getDate()+'</strong><div><b>'+ (day===0?'今天 · ':'')+'周'+days[d.getDay()]+'</b><small>'+d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月</small></div></div>';
  const daysBar='<div class="days">'+Array.from({length:7},(_,i)=>{const offset=i+week-2,dd=date(offset);return '<button data-day="'+offset+'" aria-pressed="'+(day===offset)+'"><span>'+days[dd.getDay()]+'</span><b>'+dd.getDate()+'</b></button>'}).join('')+'</div>';
- const row=(item,i)=>'<article class="row '+(item.done?'done':item===next?'upcoming':'')+'"><button class="entry" data-edit="'+i+'"><time>'+item.time+'</time><div><b>'+safe(item.title)+'</b><small>'+[item.length,item.place].filter(Boolean).join('　')+'</small></div></button><button class="check" aria-label="'+(item.done?'恢复':'完成')+safe(item.title)+'" aria-pressed="'+item.done+'" data-check="'+i+'"><i>'+(item.done?'✓':'')+'</i></button></article>';
+ const row=(item,i)=>'<article class="row '+(item.done?'done':item===next?'upcoming':'')+'"><button class="entry" data-edit="'+i+'"><time>'+(item.allDay?'全天':item.time||'—')+'</time><div><b>'+safe(item.title)+'</b><small>'+[item.length,item.place].filter(Boolean).join('　')+'</small></div></button><button class="check" aria-label="'+(item.done?'恢复':'完成')+safe(item.title)+'" aria-pressed="'+item.done+'" data-check="'+i+'"><i>'+(item.done?'✓':'')+'</i></button></article>';
  const filter=day?'<button data-today>回到今天</button>':'<button data-filter>'+(hideDone?'显示全部':'仅未完成')+'</button>';
  const head='<div class="section"><h2>'+(tab?'待完成':'当日安排')+' <small>'+pending.length+' / '+items.length+'</small></h2>'+filter+'</div>';
- const quick=next?'<div class="quick"><button data-edit="'+items.indexOf(next)+'"><small>下一项　'+next.time+'</small><b>'+safe(next.title)+'</b></button><button data-go="'+items.indexOf(next)+'" aria-label="开始专注">▶</button></div>':'';
+ const quick=next?'<div class="quick"><button data-edit="'+items.indexOf(next)+'"><small>下一项　'+(next.time||'')+'</small><b>'+safe(next.title)+'</b></button><button data-go="'+items.indexOf(next)+'" aria-label="开始专注">▶</button></div>':'';
  let body='';
  if(tab===0){
   const featured=['lake'].includes(theme);
   body=daysBar+(featured?quick:'')+head+items.map((x,i)=>(featured&&x===next||hideDone&&x.done)?'':row(x,i)).join('')
  }else if(tab===1){
   if(!activeItem)goal=Math.max(0,items.findIndex(i=>!i.done));
-  body='<div class="session"><h2>'+safe((activeItem||items[goal]).title)+'</h2><progress max="'+duration+'" value="'+(duration-left)+'"></progress><div><button data-reset>重置</button><button class="primary" data-play>'+(end?'暂停':left===duration?'开始专注':left?'继续':'再来一次')+'</button></div></div><div class="section"><h2>选择专注事项</h2></div>'+items.map((x,i)=>'<button class="pick" data-go="'+i+'" aria-pressed="'+((activeItem||items[goal])===x)+'">'+safe(x.title)+'<span>'+((activeItem||items[goal])===x?'✓':x.time)+'</span></button>').join('')
+  body='<div class="session"><h2>'+safe((activeItem||items[goal])?.title||'自由专注')+'</h2><progress max="'+duration+'" value="'+(duration-left)+'"></progress><div><button data-reset>重置</button><button class="primary" data-play>'+(end?'暂停':left===duration?'开始专注':left?'继续':'再来一次')+'</button></div></div><div class="section"><h2>选择专注事项</h2></div>'+items.map((x,i)=>'<button class="pick" data-go="'+i+'" aria-pressed="'+((activeItem||items[goal])===x)+'">'+safe(x.title)+'<span>'+((activeItem||items[goal])===x?'✓':x.time)+'</span></button>').join('')
  }else if(tab===2){
   body=head+items.map((x,i)=>[x,i]).filter(([x])=>!hideDone||!x.done).sort((a,b)=>a[0].done-b[0].done).map(([x,i])=>row(x,i)).join('')
  }else body='<div class="section"><h2>感悟 <small>'+notes.length+'</small></h2><button data-add>写一条 ↗</button></div>'+notes.map((x,i)=>'<button class="note" data-edit="'+i+'"><small>随笔　'+two(notes.length-i)+'</small><p>'+safe(x)+'</p></button>').join('');
- if(hideDone&&!pending.length&&(tab===0||tab===2))body+='<p class="clear">今天的安排已完成</p>';
+ if((hideDone||!items.length)&&!pending.length&&(tab===0||tab===2))body+='<p class="clear">今天的安排已完成</p>';
  $('#content').innerHTML=body;
  if(theme==='summer')summerDetails();
  if(end)document.querySelectorAll('.pick[aria-pressed=false]').forEach(b=>b.disabled=true);
  clock();
 }
 function edit(i){
- editing=i;const text=tab===3;
- $('#edit h2').textContent=(i===null?'新建':'编辑')+(text?'感悟':'事项');
- $('textarea').value=i===null?'':text?notes[i]:list()[i].title;
- $('#when').hidden=text;$('input').disabled=text;$('input').value=text||i===null?'12:00':list()[i].time;
- summerEditor(text);$('#edit').showModal();$('textarea').focus()
+ if(tab!==3)return showItemEditor(i);
+ editing=i;
+ $('#edit h2').textContent=(i===null?'新建':'编辑')+'感悟';
+ $('textarea').value=i===null?'':notes[i];
+ $('#edit').showModal();$('textarea').focus();
 }
 $('form').onsubmit=e=>{
  e.preventDefault();const title=$('textarea').value.trim();if(!title)return;
- if(tab===3){if(editing===null)notes.unshift(title);else notes[editing]=title}
- else{const items=list(),current=items[goal],time=$('input').value;if(editing===null)items.push({title,time,done:false,length:'30 分钟'});else Object.assign(items[editing],{title,time});items.sort((a,b)=>a.time.localeCompare(b.time));goal=items.indexOf(current)}
- $('#edit').close();render()
+ if(editing===null)notes.unshift(title);else notes[editing]=title;
+ $('#edit').close();render();
 };
 function openThemes(){
  $('#themes').innerHTML=Object.entries(themes).map(([k,n],i)=>'<button data-style="'+k+'" aria-pressed="'+(theme===k)+'"><i></i>'+n+'<small>'+['海边的夏日','星河光带','水墨山林','湖面光影','海岸列车'][i]+'</small></button>').join('');$('#options').showModal()
