@@ -385,3 +385,4 @@
 @media(max-height:550px) {
   #app > .chain-screen:has(.calendar-workspace-side) { height:auto; overflow:visible; }
 }
+.chain-week-scroll .chain-hours span:first-child { transform:none; }
