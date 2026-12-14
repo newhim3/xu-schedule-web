@@ -18,5 +18,11 @@
   "icon.svg",
   "manifest.webmanifest",
   "sw.js",
-  "web-assets.json"
+  "web-assets.json",
+  "qinglan.css",
+  "atelier/paper.css",
+  "atelier/meadow.png",
+  "atelier/summer.png",
+  "atelier/village.png",
+  "atelier/type/lxgwwenkai-regular.css"
 ]

@@ -1,0 +1,138 @@
+@import url("atelier/type/lxgwwenkai-regular.css");
+@import url("atelier/paper.css");
+:root{color-scheme:light;--bg:#fffbf1;--ink:#243f4c;--panel:#fffdf7;--text:var(--ink);--line:#e7dfce;--sub:#526969;--accent:#24637a;--blue:#256980;--muted:var(--sub);--hair:#78654625;--surface:var(--panel);--tint:#dfece5;--gold:#b55729;--card:#fff9ea;--raised:#f4eee0}
+body[data-theme=summer]{--warm:#b85226;--hand:"LXGW WenKai","Kaiti SC",KaiTi,serif}
+body[data-theme] #app{font:15px/1.45 var(--hand);font-synthesis:none}
+#app .screen .header h1,#app .chain-header h1,#app .screen .focus-timer h2,#app .insight-title,#app .stats-card h2,#app .month-title{font:400 21px/1.4 var(--hand)}
+#app .header .icon-button,#app .chain-circle,#app .chain-screen .chain-circle,#app .calendar-glass .month-controls .icon-button{color:var(--ink)}
+#app>.dock{background:var(--bg) url(atelier/meadow.png) center bottom/100% 100% no-repeat;border-top:1px solid var(--line);box-shadow:0 -3px 12px #8664250a}
+#app>.dock .switcher button{color:#526666;font-size:13px}
+#app>.dock .switcher button.active{color:#a14923!important}
+#app>.dock .switcher button svg{width:26px;height:26px;stroke:#476876;stroke-width:1.5}
+#app>.dock .switcher button.active svg{stroke:#795130;rotate:-6deg}
+#app>.dock .round{color:#315a6a;background:#fffaf0df}
+#app>.dock .round:last-child{background:#28647a;color:#fffbed;box-shadow:inset 0 0 0 3px #276579,inset 0 0 0 4px #b8d9ce96}
+#app .screen.calendar-glass{background:var(--bg);color:var(--ink)}
+#app>.calendar-glass:before{display:none}
+#app .calendar-glass .calendar-head,#app .chain-screen .chain-header{
+ background:linear-gradient(95deg,#143a59b0,transparent 84%),url(atelier/summer.png) center 59%/cover;
+ border-radius:13px;color:#fffdf6;padding-inline:5px}
+#app .calendar-glass .header :is(.month-title,.month-title small,.icon-button),#app .chain-screen .chain-header :is(h1,strong){color:#fff}
+#app .calendar-glass .chain-header .chain-circle{background:#fffcf1e8;color:#244755}
+#app .calendar-glass .month-title small{font-size:12px}
+#app .calendar-glass .calendar-viewport,#app .calendar-stage,#app .month-block{background:transparent}
+#app .calendar-glass :is(.weekdays,.lunar,.time-tick span,.timetable-axis span,.range-instruction,.mini-weekdays,.heat-legend,.month-section-title){color:var(--sub)}
+#app .calendar-glass :is(.day.selected .number,.number.is-today,.mini-number.is-today),#app .chain-screen .chain-dates b.is-current{color:#fffdf5;background:#28677a;outline-color:#a8c4bf}
+#app .calendar-glass .time-tick i{background:var(--line)}
+#app .calendar-glass :is(.time-block,.month-event,.timetable-event){background:color-mix(in srgb,var(--event-color,#699995) 23%,#fffdf7);color:#203847}
+#app .calendar-glass :is(.time-block,.month-event,.timetable-event) :is(strong,small,span){color:inherit}
+#app .calendar-glass :is(.tablet-record,.timetable-records button,.stats-card button,.mini-number,.mini-month,.mini-month strong,.mini-month h3){color:var(--ink)}
+#app .calendar-glass .tablet-record,#app .tablet-views button,#app .calendar-glass .timetable-records button{background:#faf4e5;border-color:var(--line)}
+#app .tablet-views button[aria-pressed=true],#app .screen :is(.focus-mode,.focus-picker) button:is(.selected,.active){background:#deede6;color:#235949;border-color:#81a29b}
+#app .calendar-glass .calendar-presets,#app .chain-card,#app .tablet-agenda,#app .screen .stats-card{border-color:var(--line);background:#fffdf6fa}
+#app .calendar-presets .preset-chip{background:color-mix(in srgb,var(--tone) 24%,var(--panel))}
+#app .calendar-glass .today-button{background:#e7f0e7;color:#265c71}
+#app .calendar-glass .mini-number.is-today{color:white}
+#app .calendar-glass .month-cell{border-color:#78654620}
+#app .calendar-glass .month-section-title,#app .calendar-glass .tablet-agenda header{border-color:var(--line)}
+#app .calendar-glass .stats-card :is(small,b,h2,.stats-note,.stats-empty,.stats-metrics){color:var(--ink)}
+#app .calendar-glass .stats-card :is(.stats-records-button,.selected){background:#e2eee6;color:#24586a}
+#app .screen .chain-legend,#app .chain-screen .chain-weekbar strong{color:var(--sub)}
+#app .screen .chain-week-scroll .chain-now,#app .calendar-glass .now-line{background:#d47441}
+#app .calendar-glass .now-line span{background:#b75424;color:#fff}
+#app .task-list-screen .day-summary{background:linear-gradient(116deg,#112e36b8,transparent 70%),url(atelier/village.png) center 50%/100% 302%;color:white}
+#app .day-summary canvas,#app .day-summary:after{display:none}
+#app .screen.task-list-screen .header h1,#app .task-list-screen:has(.day-summary) .header .icon-button{color:white}
+#app .task-list-screen:not(:has(.day-summary)) .header h1{color:var(--ink)}
+#app .todo-filters{border-color:var(--line)}
+#app .todo-filters button,#app .task-list-screen .group-heading,#app .goal-card :is(.task-meta,.task-deadline,.goal-origin,.goal-note,.goal-percent){color:var(--sub)}
+#app .todo-filters button.active,#app .goal-card .task-title{color:var(--ink)}
+#app .todo-filters button.active:after{background:#d98640}
+#app .task-list-screen .group-heading[data-label=Overdue],#app .goal-card .overdue{color:#a84a27}
+#app .task-list-screen .goal-card{background:linear-gradient(98deg,#fff6df,#fffdf7);border:1px solid #e5d9be;border-radius:6px 12px 9px 5px;box-shadow:1px 2px 0 #76512b09;padding-inline:5px}
+#app .task-list-screen .goal-card .check span{border-color:#619085}
+#app .task-list-screen .check.checked span{color:white;background:#42786a}
+#app .screen[data-space=focus]:not(.chain-screen),#app .screen[data-space=insights]:not(.chain-screen){background:var(--bg)}
+#app .screen[data-space=focus]>.header,#app .screen[data-space=insights]>.header{padding:8px 14px;border-radius:14px;background:linear-gradient(100deg,#122f40af,transparent 65%),url(atelier/village.png) center 16%/cover}
+#app .screen[data-space=insights]>.header{background-position:center,center 86%}
+#app .screen:is([data-space=focus],[data-space=insights])>.header :is(h1,small,button){color:#fffdf3}
+#app .screen .dial-face{background:radial-gradient(circle,#fffdf5 32%,#e1eee7 56%,#fff9eb00 70%)}
+#app .dial-art path{stroke:#64908b}
+#app .dial-art path:nth-of-type(5n+1){stroke:#244f63}
+#app .dial-art>circle{stroke:#5e8c8659}
+#app .second-hand circle:last-child{fill:#ce6337}
+#app .dial-face .focus-clock{color:#21495b}
+#app .focus-controls .focus-primary,#app .screen[data-space=insights] .empty button{background:#28677a;color:white}
+#app .focus-controls button:disabled{background:#e6e5dc;color:#61706b}
+#app .screen .focus-mode{background:#f1ecde}
+#app .insight-card{border:1px solid var(--line);border-radius:9px;padding:16px 14px;background:#fffdf7;box-shadow:1px 3px 0 #89663410}
+#app .insight-card.pinned{border-color:#dbb87f}
+#app .empty svg.idea-art{filter:hue-rotate(-82deg);background:none}
+#overlay .page :is(.row,.label,.value,.field-caption),#overlay .menu button,#overlay .dialog{color:var(--ink)}
+#overlay .page .toggle:checked{background:#538276}
+#overlay .page .section-caption{color:var(--sub)}
+#overlay .page .setting-card{background:#fffdf7;border-color:var(--line)}
+#overlay .page .setting-card button,#overlay .page .setting-card select{color:var(--ink)}
+#overlay .menu button.active{color:#28677a;background:#e5f0ea}
+#overlay .page .row{border-color:var(--line)}
+#overlay .page .row small{color:var(--sub)}
+#overlay .page .setting-card input[type=checkbox]{accent-color:#50817c}
+#toast{background:#214957;color:#fffdf7}
+@media(min-width:740px){
+ #app .calendar-glass .calendar-head{background-position:center,center 60%}
+ #app .task-list-screen .day-summary{background-size:cover,cover}
+}
+html,body[data-theme=summer],body[data-theme=summer] #app{background-color:#f5efdf}
+#app>.screen:is([data-space=focus],[data-space=insights]):not(.calendar-glass):not(.task-list-screen):not(.chain-screen){background:linear-gradient(#edf1e7,transparent 220px),var(--bg)}
+#app .screen.calendar-glass[data-background=lake]{--scene:url(background-lake.jpg)}
+#app .screen.calendar-glass[data-background=water]{--scene:url(background-water.jpg)}
+#app .screen.calendar-glass[data-background=dunes]{--scene:url(background-dunes.jpg)}
+#app .screen.calendar-glass:not(.chain-screen){background:linear-gradient(#fffbf1ed,#fffbf1db),var(--scene) center/cover}
+#app .calendar-glass .calendar-head .icon-button{color:white;text-shadow:0 1px 5px #091b29}
+#app .calendar-glass .calendar-head{background-image:linear-gradient(95deg,#143a59b0,transparent 68%,#152a3c88),url(atelier/summer.png)}
+#app .calendar-glass .stats-card :is(strong,input,button,small,span,.stats-note,.stats-goal-row){color:var(--ink)}
+#app .calendar-glass .stats-metrics strong{color:#28677a}
+#app .screen .clock-selection{background:#fffdf3;border:1px solid var(--line)}
+#app .clock-selection :is(small,button,.clock-status),#app .clock-period button{color:var(--accent)}
+#app .clock-period button[aria-pressed=true]{background:var(--tint)}
+#app .schedule-clock .clock-bed{fill:#fff9ea;stroke:#d5cdb8}
+#app .schedule-clock .clock-hour,#app .schedule-clock .clock-center{fill:#2c505c}
+#app .schedule-clock .clock-tick{stroke:#74888d}
+#app .schedule-clock .clock-now{stroke:#c45a30}
+#app .schedule-clock .clock-now-dot{fill:#c45a30}
+#app .schedule-clock .clock-spiral-track{stroke:#60908c27}
+#app .calendar-glass .clock-orbit .clock-callout-bed{background:#275464}
+#app .screen .focus-history :is(button,small,p),#app .screen .focus-picker button,#app .focus-slot-options button,#app .screen .focus-plan small,#app .screen .goal-picker small{color:var(--ink)}
+#app .screen :is(.focus-state,.day-records-link,.timeline-toolbar button){color:#25576d}
+#app .screen .focus-controls button:not(.focus-primary){background:#dfebe1;color:#214855}
+#app .screen .focus-controls button:disabled{color:#53645c}
+#overlay .page :is(.clock-font-setting output,.clock-font-footer,.clock-font-preview small,.clock-font-footer button,.note,.background-credit,.section-caption,.row .value){color:var(--sub)}
+#overlay .page :is(.row,.setting-card button,.choice-trigger,.text-button){font-synthesis:none}
+#overlay .page .setting-card .toggle:checked{background:#4f826e}
+#overlay .page .setting-card .toggle:not(:checked){background:#b8beb7}
+#app .calendar-glass .tablet-record :is(time,small,strong,span),#app .tablet-records p,#app .tablet-agenda h2 span{color:#395b66}
+#app .calendar-glass .tablet-record{border-bottom:1px solid var(--line)}
+#app .screen .calendar-presets header button{color:#276178;background:transparent}
+#app .calendar-glass .tablet-views button{font-size:15px}
+#app .calendar-glass .tablet-agenda>header small{color:var(--sub)}
+#app .screen .insight-main :is(.insight-title,.insight-notes,small){color:var(--ink)}
+@media(min-width:740px){
+ #app>.screen.calendar-glass:has(.tablet-agenda){padding-inline:clamp(16px,2.5vw,44px);column-gap:clamp(16px,2vw,32px)}
+ #app>.screen.calendar-glass:has(.tablet-agenda)>.today-button{top:78px;right:clamp(16px,2.5vw,44px)}
+ #app .calendar-glass .tablet-record{padding:14px}
+ #app .calendar-glass .tablet-record strong{font-size:15px}
+ #app .screen .calendar-presets h2{font-size:15px}
+ #app .screen .tablet-views button{min-height:38px;padding-inline:20px}
+ #app .screen .tablet-agenda header h2{font-size:19px}
+ #app .calendar-glass .day .number,#app .calendar-glass .month-date .number{font-size:16px}
+ #app .calendar-glass .weekdays{font-size:14px}
+ #app .screen .day-summary{background-size:cover,cover;background-position:center,center 50%}
+ #app>.screen[data-space=focus]>.header,#app>.screen[data-space=insights]>.header{min-height:94px}
+ #app>.screen.calendar-glass .tablet-agenda{max-height:calc(100dvh - 232px - var(--safe))}
+}
+@media(min-width:1200px){
+ #app>.screen.calendar-glass:has(.tablet-agenda){grid-template-columns:minmax(0,1fr) clamp(310px,26vw,420px);max-width:1720px;margin-inline:auto}
+ #app>.screen.calendar-glass .tablet-record strong{font-size:16px}
+ #app .screen .calendar-presets p,#app .time-tick span,#app .screen .range-instruction{font-size:13px}
+ #app>.screen[data-space=focus]:has(>.focus-mode){max-width:1200px}
+}

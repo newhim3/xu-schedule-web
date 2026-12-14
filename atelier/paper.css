@@ -1,0 +1,40 @@
+#overlay .navigation-dimmer{background:#162d3b77}
+body[data-theme=summer]{
+ color-scheme:light;--bg:#fffbf1;--ink:#243f4c;--text:var(--ink);--panel:#fffdf6;--accent:#215c73;--sub:#506973;--muted:var(--sub);--line:#e5dccc;--hair:var(--line);--blue:var(--accent);--tint:#e5efe9;--surface:var(--panel);--raised:var(--panel);--hand:"LXGW WenKai","Kaiti SC",KaiTi,serif;font:16px/1.45 var(--hand);font-synthesis:none;color:var(--text)
+}
+body[data-theme=summer] :is(button,input,select,textarea){font-family:var(--hand);font-synthesis:none}
+body[data-theme=summer] #overlay .page{background:linear-gradient(#fffbf1ee,#fffbf1ee) top/100% calc(100% - 92px) no-repeat,url(meadow.png) center bottom/100% 122px no-repeat,var(--bg);color:var(--ink);padding-bottom:calc(75px + var(--safe))}
+body[data-theme=summer] #overlay .page-header{color:var(--ink);background:#fffbf1fa}
+body[data-theme=summer] #overlay .page-header h2{font:400 21px var(--hand);background:linear-gradient(transparent 72%,#ffe5b3 72%);letter-spacing:.05em}
+body[data-theme=summer] #overlay .page-header button{font-size:16px;color:var(--accent)}
+body[data-theme=summer] #overlay #save-event{background:#276579;color:#fffdf6;min-width:64px;min-height:36px;border-radius:18px 14px 18px 14px;box-shadow:inset 0 0 0 3px #276579,inset 0 0 0 4px #ffffff56}
+body[data-theme=summer] #overlay .editor-tabs{border:1px solid #dcd5c3;background:#f5efe0}
+body[data-theme=summer] #overlay .editor-tabs button{color:var(--sub);font-size:16px}
+body[data-theme=summer] #overlay .editor-tabs .active{background:#fffdf6;color:var(--accent);box-shadow:0 1px 5px #82663122,inset 0 -3px #76a9aa}
+body[data-theme=summer] #overlay .page .edit-card{border:1px solid #e3d9c5;background:#fffef9f5;box-shadow:0 2px 0 #76552b09;border-radius:10px 15px 12px 9px}
+body[data-theme=summer] #overlay .page .edit-card.gold{background:#fffdf3;position:relative;overflow:visible}
+body[data-theme=summer] .edit-card.gold:before{content:"";position:absolute;pointer-events:none;right:23px;top:-6px;width:58px;height:14px;transform:rotate(5deg);background:repeating-linear-gradient(115deg,#f3a95669 0 6px,#ffd79994 6px 10px)}
+body[data-theme=summer] #overlay .page textarea#title{font:400 21px/1.55 var(--hand);background:transparent}
+body[data-theme=summer] #overlay .page :is(input:not(.toggle),textarea:not(#title),.choice-trigger,.label,.field-caption,.value,.row){color:var(--ink);font-size:16px}
+body[data-theme=summer] #overlay .page input[type=date],body[data-theme=summer] #overlay .page input[type=time]{color:#294d61;font:15px Georgia,serif;min-width:0}
+body[data-theme=summer] #overlay .page :is(.time-fields label,.field-caption,.note){color:var(--sub);font-size:14px}
+body[data-theme=summer] #overlay .page .choice-trigger{font-size:15px;color:#286477}
+body[data-theme=summer] #overlay .page .planner-notes{background:repeating-linear-gradient(transparent 0 27px,#e1dfcf 27px 28px);line-height:28px}
+body[data-theme=summer] #overlay .page .toggle:not(:checked){background:#b3babb}
+body[data-theme=summer] #overlay .page .toggle:checked{background:#56887a}
+body[data-theme=summer] #overlay :is(.form-error,[data-action=delete-item],.danger){color:#ac4328}
+body[data-theme=summer] :is(.choice-sheet,#overlay .dialog,#overlay .menu){background:var(--bg);color:var(--ink);border-color:var(--line)}
+body[data-theme=summer] :is(.choice-option,.choice-header h2,.choice-close,.choice-expand,.choice-header small,#overlay .menu button,#overlay .dialog button){color:var(--ink);font-family:var(--hand)}
+body[data-theme=summer] .choice-option{font-size:16px}
+body[data-theme=summer] .choice-option.is-selected{background:#e0eee5;border-color:#99b8a9}
+body[data-theme=summer] .is-selected>.choice-radio{background:#38735e;color:white}
+body[data-theme=summer] #overlay :is(.dialog-shade,.backdrop),body[data-theme=summer] dialog::backdrop{background:#21374077}
+body[data-theme=summer] #overlay :is(input,textarea)::placeholder{color:#778a91}
+@media(max-width:350px){body[data-theme=summer] #overlay .page input[type=date]{font-size:13px}}
+
+body[data-theme=summer] .choice-search{background:#fffef8;border-color:var(--line)}
+body[data-theme=summer] .choice-search input{font-size:16px;color:var(--ink)}
+body[data-theme=summer] :is(.choice-hint,.choice-copy small,.choice-search svg){color:var(--sub);font-size:13px}
+body[data-theme=summer] #overlay .dialog button.danger{color:#ab452e}
+body[data-theme=summer] #overlay .time-fields label{border-color:var(--line)}
+body[data-theme=summer] #toast{background:#214957;color:#fffdf7}
