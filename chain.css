@@ -386,3 +386,40 @@
   #app > .chain-screen:has(.calendar-workspace-side) { height:auto; overflow:visible; }
 }
 .chain-week-scroll .chain-hours span:first-child { transform:none; }
+
+/* Night lake */
+:root { --bg:#101820; --panel:#1b2631; --line:#2b3945; --text:#f0f5f7; --muted:#a0b1be; --blue:#72d8c3; --gold:#f0c284; --card:#1c2935 }
+body,#app { background-color:var(--bg); font-family:"PingFang SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif; font-variant-numeric:tabular-nums }
+#app>.screen { background-color:var(--bg); color:var(--text) }
+#app>.task-list-screen { padding-inline:clamp(16px,4vw,36px); max-width:960px; margin:auto }
+.task-list-screen .header h1,.chain-screen .chain-header h1 { font-size:24px; font-weight:700; letter-spacing:.02em }
+.task-list-screen .header h1 small { display:none }
+.day-summary { isolation:isolate; position:relative; overflow:hidden; display:grid; gap:3px; margin:6px 0 20px; padding:16px 20px; border-radius:20px; background:linear-gradient(115deg,#173740,#35626b 60%,#a6b8b2); color:#fff }
+.day-summary svg { position:absolute; right:0; bottom:0; width:100%; height:100%; z-index:-1; mask-image:linear-gradient(90deg,transparent 24%,black 70%) }
+.day-summary time,.day-summary span { color:#d3e9e8; font-size:13px }
+.day-summary strong { font-size:16px; font-weight:550 }
+.day-summary b { font-size:29px; margin-left:5px }
+#app .todo-filters { gap:6px; padding:0; margin:0 0 18px; background:none }
+#app .todo-filters button { flex:1; font-size:14px; min-height:38px; border-radius:12px; color:#afbdc8; background:#1a2530; box-shadow:none; border:0 }
+#app .todo-filters button.active,#app .dock .switcher .active { color:#0e3433; background:#8be2ce; font-weight:700; box-shadow:none }
+#app .task-list-screen .group-heading { color:#b4c4ce; font-size:14px; padding-inline:3px; font-weight:600 }
+#app .task-list-screen .goal-card { background:#1b2834; border:1px solid #293846; border-radius:16px; padding:14px; margin-block:8px; box-shadow:0 4px 12px #0001 }
+#app .goal-card .task-title { font-size:16px; line-height:1.5; color:#f2f6fa; font-weight:550; overflow-wrap:anywhere }
+#app .goal-card .task-meta,#app .goal-card .task-deadline { color:#a6bac8; font-size:12px; line-height:1.65 }
+#app .goal-card .overdue { color:#ffa697 }
+#app .goal-card .check { border-radius:50%; border-color:#70939c; width:21px; height:21px; flex-shrink:0 }
+#app>.dock :is(.round,.switcher) { background:#22313e; box-shadow:0 4px 22px #0003; border:1px solid #354653 }
+#app>.dock .round:last-child { background:#8be2ce; color:#123d3a }
+#app>.dock .switcher button { font-size:13px; color:#cad6df }
+#app .chain-week,#app .calendar-workspace-side,.page .setting-card { border:1px solid var(--line); border-radius:18px; background-color:var(--panel) }
+#app .chain-week { padding:10px }
+#app .chain-screen { --schedule-planned:#99dace; --schedule-fixed:#bbcce2; --schedule-complete:#d6c2ef }
+@media(min-width:740px){
+ .day-summary { padding:24px 28px }
+ .day-summary svg { width:440px }
+ #app .task-list-screen .goal-card { padding:18px 20px }
+}
+#app .day-summary svg { stroke:none }
+#app .day-summary svg :is(circle,path) { stroke:none }
+#app>.dock .switcher button.active { background:#8be2ce!important; color:#103b37!important; box-shadow:none!important }
+#app .task-list-screen .goal-card .check:not(.checked) { border-radius:50%!important; border-color:#779aa7!important }

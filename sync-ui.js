@@ -9,7 +9,49 @@
  function endpoint(text){const u=new URL(text);if((u.protocol!=='https:'&&!(u.protocol==='http:'&&['localhost','127.0.0.1','[::1]'].includes(u.hostname)))||u.username||u.password||u.hash||u.search)throw Error();u.pathname=u.pathname.replace(/\/$/,'').replace(/\/api\/sync$/,'')+'/api/sync';return u.href;}
  const busy=()=>data.focusSessions?.some(s=>s.status!=='finished');
  function report(message,manual){status=message;if(manual)toast(message);}
+ // Private repository adapter. Only ciphertext leaves the device.
+ const repository='https://api.github.com/repos/newhim3/xu-schedule-data';
+ const encode=bytes=>{
+  let value='';
+  for(let i=0;i<bytes.length;i+=8192)value+=String.fromCharCode(...bytes.subarray(i,i+8192));
+  return btoa(value);
+ };
+ const decode=value=>Uint8Array.from(atob(value),c=>c.charCodeAt(0));
+ async function cloud(settings,method,body,revision){
+  const request=async(path,payload)=>{
+   const response=await fetch(repository+path,{method:payload?'PUT':'GET',headers:{Authorization:'Bearer '+settings.token,Accept:'application/vnd.github+json',...(payload?{'Content-Type':'application/json'}:{})},body:payload?JSON.stringify(payload):undefined,cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(25000)});
+   if([401,403].includes(response.status))throw Error('auth');
+   return response;
+  };
+  const info=await request('');
+  if(!info.ok||!(await info.json()).private)throw Error('access');
+  const path='/contents/schedule.bin';
+  const key=await crypto.subtle.importKey('raw',decode(settings.key),'AES-GCM',false,['encrypt','decrypt']);
+  if(method==='GET'){
+   const response=await request(path);
+   if(response.status===404)return {revision:'empty',snapshot:null};
+   if(!response.ok)throw Error('read');
+   const file=await response.json();
+   let content=file.content;
+   if(!content){
+    if(!/^[a-f0-9]{40}$/.test(file.sha))throw Error('revision');
+    content=(await (await request('/git/blobs/'+file.sha)).json()).content;
+   }
+   const bytes=decode(content);
+   const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
+   return {revision:file.sha,snapshot:JSON.parse(new TextDecoder().decode(plain))};
+  }
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(body)));
+  const bytes=new Uint8Array(12+encrypted.byteLength);
+  bytes.set(iv);bytes.set(new Uint8Array(encrypted),12);
+  const response=await request(path,{message:'Sync',content:encode(bytes),...(revision==='empty'?{}:{sha:revision})});
+  if([409,422].includes(response.status))return null;
+  if(!response.ok)throw Error('write');
+  return {revision:(await response.json()).content.sha,snapshot:body};
+ }
  async function call(settings,method,body,revision){
+  if(settings.url===repository)return cloud(settings,method,body,revision);
   const headers={Authorization:'Bearer '+settings.token};if(body){headers['Content-Type']='application/json';headers['If-Match']=revision;}
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
   try{const response=await fetch(settings.url,{method,headers,body:body?JSON.stringify(body):undefined,credentials:'omit',redirect:'error',cache:'no-store',signal:controller.signal});if(response.status===409)return null;if(response.status===401)throw Error('auth');if(!response.ok)throw Error('network');const record=await response.json();if(typeof record.revision!=='string'||!(record.snapshot===null||record.snapshot?.version===3))throw Error('network');return record;}finally{clearTimeout(timer);}
@@ -64,6 +106,31 @@
   }catch(e){report(e.message==='auth'?tr('用户名或密码不正确','Incorrect username or password'):e.message==='rate'?tr('尝试过多，请稍后重试','Too many attempts; try again later'):e.message==='binding'?tr('本机记录已绑定其他同步账号，未合并数据','Local records are bound to another account; no data merged'):tr('登录未完成，请检查服务器地址','Login failed; check server address'),true);}
   finally{loggingIn=false;}
  }
+ async function pair(token,password){
+  if(loggingIn||working)return;
+  loggingIn=true;
+  try{
+   const utf=new TextEncoder();
+   const material=await crypto.subtle.importKey('raw',utf.encode(password),'PBKDF2',false,['deriveBits']);
+   const key=encode(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:utf.encode(repository+'/v1')},material,256)));
+   const next={url:repository,token,key,accountId:'v1',username:'GitHub'};
+   const scope=repository+'#v1';
+   if(localStorage.getItem(bindingKey)&&localStorage.getItem(bindingKey)!==scope)return toast(tr('已绑定其他账号','Already linked'));
+   const remote=await cloud(next,'GET');
+   if(remote.snapshot)validate(remote.snapshot);
+   if(!await baseline(scope))await baseline(scope+'#backup',clean());
+   localStorage.setItem(configKey,JSON.stringify(next));
+   localStorage.setItem(bindingKey,scope);
+   config=next;pending=null;renderOverlay();await sync(true);
+  }catch(e){toast(tr('连接失败，请检查仓库权限、网络和同步口令','Check repository access, network and passphrase'));}
+  finally{loggingIn=false;}
+ }
+ actions['cloud-pair']=()=>showDialog(tr('连接私人云端','Private sync'),
+  '<p class="note">newhim3 / xu-schedule-data · '+tr('先连接有旧记录的手机。每台设备使用相同口令，请妥善保存。','Connect the original phone first. Keep the same passphrase on every device.')+'</p><label>GitHub Token<input id="cloud-token" type="password" autocomplete="off"></label><label>'+tr('同步口令（至少 12 位）','Passphrase (12+ characters)')+'<input id="cloud-key" type="password" autocomplete="off"></label>',()=>{
+   const token=$('#cloud-token').value.trim(),password=$('#cloud-key').value;
+   if(!token.startsWith('github_pat_')||password.length<12){toast(tr('请使用细粒度令牌和至少 12 位口令','Use a fine-grained token and a longer passphrase'));return false;}
+   setTimeout(()=>pair(token,password),0);return true;
+  });
  actions['device-sync']=()=>{
   const address=config?.url||$('meta[name="xu-sync-server"]')?.content||(/^https?:$/.test(location.protocol)?location.origin:'');
   showDialog(tr('登录同步账号','Sign in to sync'),`<label>${tr('用户名','Username')}<input id="sync-user" autocomplete="username" value="${esc(config?.username||'')}"></label><label>${tr('密码','Password')}<input id="sync-password" type="password" autocomplete="current-password"></label><details ${address?'':'open'}><summary>${tr('同步服务地址','Sync server address')}</summary><label>HTTPS<input id="sync-address" inputmode="url" value="${esc(address)}"></label></details><p class="note">${esc(status||tr('手机和平板登录同一个账号即可同步。','Sign in with the same account on phone and tablet.'))}</p>`,()=>{try{const url=endpoint($('#sync-address').value.trim()),username=$('#sync-user').value.trim().toLowerCase(),password=$('#sync-password').value;if(!/^[a-z0-9][a-z0-9_.-]{2,31}$/.test(username)||password.length<8||password.length>128)throw Error();setTimeout(()=>signIn(url,username,password),0);return true;}catch{toast(tr('请检查用户名、密码和 HTTPS 地址','Check username, password and HTTPS address'));return false;}},tr('登录并同步','Sign in and sync'));
@@ -71,6 +138,14 @@
  actions['device-sync-now']=()=>{if(config)sync(true);else actions['device-sync']();};
  actions['sync-resolve']=el=>{modal=null;renderOverlay();sync(true,el.dataset.side);};
  actions['device-sync-off']=()=>{localStorage.removeItem(configKey);config=null;pending=null;status='';renderOverlay();toast(tr('已停止同步，本机记录保留','Sync disconnected; local records kept'));};
- const panelBeforeSync=panelHTML;panelHTML=()=>{const html=panelBeforeSync();if(panel.type!=='sync')return html;const body=`<div class="setting-card">${rowAction(tr('同步账号','Sync account'),'device-sync',config?esc(config.username):tr('未登录','Signed out'))}${rowAction(tr('立即同步','Sync now'),'device-sync-now')}${config?rowAction(tr('退出登录','Sign out'),'device-sync-off'):''}</div>`;return html.replace(tr('当前为应用内同步，不连接云端账号。','This version synchronizes within the app, not through a cloud account.'),tr('本地备份与多端同步可独立使用。','Local backups and device sync can be used independently.')).replace('</section>',body+'</section>');};
+ const panelBeforeSync=panelHTML;panelHTML=()=>{const html=panelBeforeSync();if(panel.type!=='sync')return html;const body=`<div class="setting-card">${rowAction(tr('私人云同步','Private sync'),'cloud-pair',config?.url===repository?esc(status||'GitHub'):'GitHub')}${rowAction(tr('同步账号','Sync account'),'device-sync',config?esc(config.username):tr('未登录','Signed out'))}${rowAction(tr('立即同步','Sync now'),'device-sync-now')}${config?rowAction(tr('退出登录','Sign out'),'device-sync-off'):''}</div>`;return html.replace(tr('当前为应用内同步，不连接云端账号。','This version synchronizes within the app, not through a cloud account.'),tr('本地备份与多端同步可独立使用。','Local backups and device sync can be used independently.')).replace('</section>',body+'</section>');};
+ let timer;
+ const storeLocal=persist;
+ persist=function(...args){
+  const ok=storeLocal.apply(this,args);
+  if(ok&&config){clearTimeout(timer);timer=setTimeout(()=>sync(),1800);}
+  return ok;
+ };
+ setTimeout(()=>sync(),1200);
  setInterval(()=>sync(),45000);window.addEventListener('online',()=>sync());document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync();});
 })();
