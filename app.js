@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION='1.13.0';
+const APP_VERSION='1.13.1';
 function installedVersionText(){const name=nativeStatus.native?(nativeStatus.version||'…'):APP_VERSION;return name+(nativeStatus.native&&Number.isInteger(nativeStatus.versionCode)?' ('+nativeStatus.versionCode+')':'');}
 const $ = s=>document.querySelector(s);
 const esc = s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -60,7 +60,7 @@ const oldDock=$('#app .dock');
 const oldScreen=$('#app > .screen');
 const oldScreenRect=oldScreen?.getBoundingClientRect();
 const oldScreenOpacity=oldScreen?getComputedStyle(oldScreen).opacity:'1';
-const oldPositions=new Map([...document.querySelectorAll('#app .task')].map(e=>[e.querySelector('[data-id]')?.dataset.id,e.getBoundingClientRect()]));
+const oldPositions=new Map([...document.querySelectorAll('#app > .screen .task')].map(e=>[e.querySelector('[data-id]')?.dataset.id,e.getBoundingClientRect()]));
 const chipScroll=$('.chips')?.scrollLeft||0;
 const wasTab=lastRenderTab;lastRenderTab=ui.tab;
 const items=filteredTodos();
@@ -79,18 +79,23 @@ if(oldDock&&!ui.batch){
 if(!motionReduced()){
 const entering=wasTab!==ui.tab;
 if(entering&&oldScreen){
- const direction=ui.tab==='calendar'?-1:1;
+ const order=['calendar','focus','todos','insights'];
+ const direction=Math.sign(order.indexOf(ui.tab)-order.indexOf(wasTab))||1;
+ for(const ghost of document.querySelectorAll('#app > .motion-scene')){
+  surfaceAnimations.get(ghost)?.cancel();
+  ghost.remove();
+ }
  const outgoing=document.createElement('div');outgoing.className='motion-scene';outgoing.inert=true;outgoing.setAttribute('aria-hidden','true');
  Object.assign(outgoing.style,{left:oldScreenRect.left+'px',width:oldScreenRect.width+'px'});
  oldScreen.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
  Object.assign(oldScreen.style,{position:'absolute',top:oldScreenRect.top+'px',width:'100%',transform:'none',opacity:oldScreenOpacity});
  oldScreen.getAnimations().forEach(animation=>animation.cancel());
  outgoing.append(oldScreen);$('#app').append(outgoing);
- retireSurface(outgoing,{transform:`translateX(${-direction*16}px)`,opacity:'0'},220);
- const screen=$('#app > .screen');Object.assign(screen.style,{transform:`translateX(${direction*10}px)`,opacity:'.35'});
- settleSurface(screen,{transform:'none',opacity:'1'},200);
+ retireSurface(outgoing,{transform:`translateX(${-direction*12}px)`,opacity:'0'},155);
+ const screen=$('#app > .screen');Object.assign(screen.style,{transform:`translateX(${direction*18}px)`,opacity:'.22'});
+ settleSurface(screen,{transform:'none',opacity:'1'},245);
 }
-for(const el of document.querySelectorAll('#app .task')){const old=oldPositions.get(el.querySelector('[data-id]')?.dataset.id),now=el.getBoundingClientRect();const delta=old?old.top-now.top:8;if(!entering&&(Math.abs(delta)>1||!old))el.animate([{transform:'translateY('+delta+'px)',opacity:old?1:0},{transform:'translateY(0)',opacity:1}],{duration:240,easing:'cubic-bezier(.2,.8,.2,1)'});}
+for(const el of document.querySelectorAll('#app > .screen .task')){const old=oldPositions.get(el.querySelector('[data-id]')?.dataset.id),now=el.getBoundingClientRect();const delta=old?Math.max(-64,Math.min(64,old.top-now.top)):8;if(!entering&&(Math.abs(delta)>1||!old))el.animate([{transform:'translateY('+delta+'px)',opacity:old?1:0},{transform:'translateY(0)',opacity:1}],{duration:240,easing:'cubic-bezier(.2,.8,.2,1)'});}
 }
 if(ui.tab==='calendar'&&ui.calendarView==='Timeline'){const e=$('.timeline');if(e)e.scrollTop=67*9.7}}
 function lunarLabel(date){try{const p=new Intl.DateTimeFormat('zh-CN-u-ca-chinese',{day:'numeric',timeZone:'Asia/Shanghai'}).formatToParts(parseDate(date));const n=Number(p.find(x=>x.type==='day')?.value);const names=['初一','初二','初三','初四','初五','初六','初七','初八','初九','初十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'];return names[n-1]||''}catch{return ''}}
@@ -184,7 +189,7 @@ renderOverlay=function(){
   const goingBack=!!nextPage&&navigationHistory.has(newKey);
   const isEditor=(panel?.type==='editor')||(!nextPage&&oldKey.startsWith('editor:'));
   const rest='translateX(-50%) translateY(0)';
-  const covered='translateX(-74%)';
+  const covered='translateX(-59%)';
   const offscreen=isEditor?'translateX(-50%) translateY(100%)':'translateX(50%)';
   if(oldPage){
    if(nextPage&&!goingBack)navigationHistory.set(oldKey,{node:oldPage,scroll:oldPageScroll});
@@ -238,13 +243,13 @@ actions.complete=button=>{
  const checked=button.classList.toggle('checked');button.setAttribute('aria-pressed',String(checked));
  button.querySelector('span').innerHTML=checked?icon('check'):'';
  task.classList.toggle('done',checked);
- playMotion(button.querySelector('span'),[{transform:'scale(.85)'},{transform:'scale(1.12)',offset:.6},{transform:'scale(1)'}],200);
- const animation=playMotion(task,[{opacity:1,transform:'translateX(0)'},{opacity:.2,transform:'translateX(28px)'}],240);
+ playMotion(button.querySelector('span'),[{transform:'scale(.85)'},{transform:'scale(1.07)',offset:.6},{transform:'scale(1)'}],200);
+ const animation=playMotion(task,[{opacity:1,transform:'translateX(0)'},{opacity:.68,transform:'translateX(7px) scale(.985)'}],155);
  const finish=()=>{completeImmediately(button);completing.delete(id);};
  if(animation)animation.finished.catch(()=>{}).finally(finish);else finish();
 };
 const filterImmediately=actions.filter;
-actions.filter=button=>{filterImmediately(button);playMotion($('#app .screen'),[{opacity:.4},{opacity:1}],160);};
+actions.filter=button=>{filterImmediately(button);playMotion($('#app > .screen .group-heading'),[{opacity:.6},{opacity:1}],145);};
 const settingsContent=settingsHTML;
 settingsHTML=()=>settingsContent().replaceAll('1.1.0','1.2.1');
 
@@ -365,8 +370,8 @@ render=function(){
  if(oldMonths)oldMonths.scrollTop=oldMonthScroll;
  if(motion.origin){const rect=stage.getBoundingClientRect();stage.style.transformOrigin=outgoing.style.transformOrigin=`${motion.origin.x-rect.left}px ${motion.origin.y-rect.top}px`;}
  const zoom=motion.kind.startsWith('zoom');
- const incoming=zoom?(motion.kind==='zoom-out'?'scale(1.08)':'scale(.9)'):motion.kind==='slide'?`translateX(${(motion.direction||1)*18}%)`:'none';
- const leaving=zoom?(motion.kind==='zoom-out'?'scale(.88)':'scale(1.08)'):motion.kind==='slide'?`translateX(${-(motion.direction||1)*18}%)`:'none';
+ const incoming=zoom?(motion.kind==='zoom-out'?'scale(1.045)':'scale(.955)'):motion.kind==='slide'?`translateX(${(motion.direction||1)*9}%)`:'none';
+ const leaving=zoom?(motion.kind==='zoom-out'?'scale(.95)':'scale(1.045)'):motion.kind==='slide'?`translateX(${-(motion.direction||1)*9}%)`:'none';
  Object.assign(stage.style,{transform:incoming,opacity:'.25'});
  settleSurface(stage,{transform:'none',opacity:'1'},240);
  retireSurface(outgoing,{transform:leaving,opacity:'0'},220);

@@ -1,4 +1,4 @@
-# 执律蓉 · 1.13.0
+# 执律蓉 · 1.13.1
 
 [打开日程](https://newhim3.github.io/xu-schedule-web/) · 手机、平板、电脑使用同一网址，浏览器按可用宽度切换布局。
 
@@ -16,7 +16,7 @@
 
 ### 个人云同步
 
-1. 在原手机「设置 → 备份与恢复」导出完整备份。Android v1.12.4 可使用[新版安装包](https://github.com/newhim3/xu-schedule-web/releases/download/v1.13.0/xu-preview.apk)覆盖安装，保留原应用。
+1. 在原手机「设置 → 备份与恢复」导出完整备份。Android v1.12.4 可使用[新版安装包](https://github.com/newhim3/xu-schedule-web/releases/download/v1.13.1/xu-preview-1.13.1.apk)覆盖安装，保留原应用。
 2. 由 newhim3 在 [GitHub 生成细粒度令牌](https://github.com/settings/personal-access-tokens/new)，仅选私有仓库 xu-schedule-data，Contents 设为 Read and write。令牌只填入应用。每台设备可以使用独立令牌。
 3. 先在有原始数据的手机上进入「设置 → 备份与恢复 → 私人云同步」，填令牌和自定的至少 12 位同步口令。完成后再连接其他设备，口令必须相同。口令无法找回，务必保存。令牌和派生密钥保存在当前设备的本地存储中，仅在自己的设备上登录，停用时退出登录。
 4. 本地修改后、联网和返回前台时同步。前台空闲时每 45 秒检查一次。专注中暂停同步。若同一记录发生冲突，点「立即同步」选择版本。同步范围包括任务、日历、感悟、已结束专注和课程，外观设置各设备独立。
